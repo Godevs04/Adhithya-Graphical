@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Create your graphical password{% endblock title %}
+{% block content %}
+<div class="container-xl py-4 py-lg-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+        <div>
+          <span id="gp-phase" class="phase-pill tone-blue"></span>
+          <h1 class="h3 fw-bold mb-0 mt-2">{{ image.title }}</h1>
+        </div>
+        <div class="text-end">
+          <div class="progress-dots justify-content-end mb-1" id="gp-progress" aria-hidden="true"></div>
+          <span class="progress-count" id="gp-counter" aria-live="polite"></span>
+        </div>
+      </div>
+      <p id="gp-instructions" class="text-secondary"></p>
+      <div class="gp-canvas-shell">
+        <div class="gp-canvas-wrap">
+          <canvas id="gp-canvas" class="gp-canvas" tabindex="0" role="application"
+                  aria-label="Authentication image: {{ image.alt_text }}. Click to select points, or use the arrow keys and Enter."></canvas>
+        </div>
+        <div class="gp-loading"><span><span class="spinner-border spinner-border-sm me-2"></span>Loading image…</span></div>
+      </div>
+      <div id="gp-alert" class="alert mt-3" role="alert" hidden></div>
+      <div class="canvas-toolbar">
+        <div class="d-flex gap-2 flex-wrap">
+          <button type="button" class="btn btn-light" id="btn-undo"><i class="bi bi-arrow-counterclockwise"></i> Undo last</button>
+          <button type="button" class="btn btn-light" id="btn-reset"><i class="bi bi-x-circle"></i> Reset all</button>
+          <button type="button" class="btn btn-light" id="btn-restart" hidden><i class="bi bi-arrow-repeat"></i> Choose points again</button>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-next" disabled>Continue to confirm <i class="bi bi-arrow-right"></i></button>
+          <button type="button" class="btn btn-success btn-lg" id="btn-save" hidden disabled><i class="bi bi-check2-circle"></i> Save graphical password</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="gp-card gp-card-body mb-3">
+        <h2 class="h6 fw-bold"><i class="bi bi-info-circle text-primary me-1"></i>How to create a strong graphical password</h2>
+        <ul class="tip-list small">
+          <li>Pick {{ GP_CLICK_POINTS }} points that are meaningful to you but not the most obvious spots.</li>
+          <li>Remember the <strong>order</strong> – it is part of the password.</li>
+          <li>The shaded circle shows the tolerance area (±{{ tolerance_percent|floatformat:0 }}% of the image diagonal). Keep points apart so circles don't overlap.</li>
+          <li>You will repeat the points once with markers hidden, to make sure you remember them.</li>
+        </ul>
+      </div>
+      <div class="gp-card gp-card-body mb-3">
+        <h2 class="h6 fw-bold"><i class="bi bi-safe2 text-success me-1"></i>How we store it</h2>
+        <p class="small text-secondary mb-0">Your points are converted to positions between 0 and 1, encrypted with Fernet on the server and never written to logs or shown again – not even to administrators.</p>
+      </div>
+      <div class="gp-card gp-card-body">
+        <div class="kbd-hint small text-secondary mb-3"><i class="bi bi-keyboard me-1"></i>Keyboard: focus the image, move with <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> (<kbd>Shift</kbd> = faster), <kbd>Enter</kbd> selects, <kbd>Backspace</kbd> undoes.</div>
+        <a href="{% url 'authentication:enroll' %}" class="btn btn-light btn-sm"><i class="bi bi-images me-1"></i>Choose a different image</a>
+      </div>
+    </div>
+  </div>
+  <form hidden>{% csrf_token %}</form>
+</div>
+{{ enroll_config|json_script:"enroll-config" }}
+{% endblock content %}
+{% block extra_js %}<script src="{% static 'js/enroll.js' %}"></script>{% endblock extra_js %}

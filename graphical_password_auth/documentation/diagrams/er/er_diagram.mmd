@@ -1,0 +1,95 @@
+erDiagram
+    USER ||--o| GRAPHICAL_CREDENTIAL : "owns"
+    AUTHENTICATION_IMAGE ||--o{ GRAPHICAL_CREDENTIAL : "is used by"
+    USER ||--o| ACCOUNT_LOCKOUT : "has"
+    USER |o--o{ LOGIN_ATTEMPT : "makes"
+    USER |o--o{ SECURITY_AUDIT_LOG : "acts in (actor)"
+    USER |o--o{ SECURITY_AUDIT_LOG : "is affected (target)"
+    USER ||--o{ QUIZ_RESULT : "achieves"
+    USER {
+        bigint id PK
+        varchar username UK
+        varchar email UK
+        varchar full_name
+        varchar mobile_number
+        varchar role
+        varchar password "PBKDF2 hash"
+        bool is_active
+        bool is_staff
+        bool is_superuser
+        bool email_verified
+        datetime date_joined
+        datetime last_login
+    }
+    AUTHENTICATION_IMAGE {
+        bigint id PK
+        varchar title UK
+        text description
+        varchar alt_text
+        varchar image "file path"
+        int width
+        int height
+        varchar category
+        varchar attribution
+        bool is_active
+        datetime created_at
+        datetime updated_at
+    }
+    GRAPHICAL_CREDENTIAL {
+        bigint id PK
+        bigint user_id FK,UK
+        bigint authentication_image_id FK
+        blob encrypted_coordinate_data "Fernet token"
+        int credential_version
+        datetime created_at
+        datetime updated_at
+    }
+    LOGIN_ATTEMPT {
+        bigint id PK
+        bigint user_id FK "nullable"
+        varchar attempted_username
+        datetime timestamp
+        bool success
+        varchar event_type
+        bool lockout_status
+        varchar safe_failure_reason
+        int completion_time_ms
+    }
+    ACCOUNT_LOCKOUT {
+        bigint id PK
+        bigint user_id FK,UK
+        int failed_attempt_count
+        datetime locked_at
+        datetime lockout_until
+        bool is_locked
+        int total_lockouts
+        datetime updated_at
+    }
+    SECURITY_AUDIT_LOG {
+        bigint id PK
+        bigint actor_id FK "nullable"
+        bigint target_user_id FK "nullable"
+        varchar event_type
+        varchar description
+        datetime timestamp
+    }
+    QUIZ_QUESTION {
+        bigint id PK
+        varchar question
+        varchar option_a
+        varchar option_b
+        varchar option_c
+        varchar option_d
+        varchar correct_option
+        text explanation
+        int display_order
+        bool is_active
+    }
+    QUIZ_RESULT {
+        bigint id PK
+        bigint user_id FK
+        int total_questions
+        int correct_answers
+        int score
+        datetime completed_at
+    }

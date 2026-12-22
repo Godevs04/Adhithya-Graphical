@@ -1,0 +1,43 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% block title %}Audit Logs{% endblock title %}
+{% block admin_eyebrow %}Security monitoring{% endblock admin_eyebrow %}
+{% block admin_title %}Audit Logs{% endblock admin_title %}
+{% block admin_content %}
+  <div class="gp-card">
+    <form method="get" class="filter-bar">
+      <div class="input-icon filter-search">
+        <i class="bi bi-search"></i>
+        <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Search description or user" aria-label="Search audit logs">
+      </div>
+      <select name="event" class="form-select" aria-label="Event type">
+        <option value="">All events</option>
+        {% for v, l in events %}<option value="{{ v }}" {% if event == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select>
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i>Filter</button>
+        <a href="?" class="btn btn-light">Reset</a>
+      </div>
+    </form>
+    <div class="table-responsive">
+      <table class="table table-gp" id="audit-table">
+        <thead>
+          <tr><th>Timestamp</th><th>Event</th><th>Actor</th><th>Affected account</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          {% for log in page_obj %}
+            <tr>
+              <td>{{ log.timestamp|date:"d M Y" }}<span class="cell-sub">{{ log.timestamp|date:"H:i:s" }}</span></td>
+              <td><span class="status-badge status-info">{{ log.get_event_type_display }}</span></td>
+              <td>{{ log.actor.username|default:"system" }}</td>
+              <td>{{ log.target_user.username|default:"—" }}</td>
+              <td class="wrap text-secondary">{{ log.description }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5"><div class="empty-state"><i class="bi bi-journal"></i>No audit entries.</div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+{% endblock admin_content %}

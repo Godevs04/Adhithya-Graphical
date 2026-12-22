@@ -1,0 +1,37 @@
+{% load ui_extras %}
+<nav class="navbar navbar-expand-lg navbar-dark gp-navbar sticky-top py-2" aria-label="Main navigation" data-navbar>
+  <div class="container-xl">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'core:home' %}">
+      <span class="brand-mark"><i class="bi bi-fingerprint"></i></span>
+      <span class="brand-text">Graphi<span>Pass</span></span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      {% if user.is_authenticated %}
+        <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+          <li class="nav-item"><a class="nav-link {% active_nav 'dashboard:home' %}" href="{% url 'dashboard:home' %}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link {% active_nav 'security:history' %}" href="{% url 'security:history' %}">Security History</a></li>
+          <li class="nav-item"><a class="nav-link {% active_nav 'security:evaluation' %}" href="{% url 'security:evaluation' %}">Evaluation</a></li>
+          <li class="nav-item"><a class="nav-link {% active_nav 'awareness:security_awareness' 'awareness:quiz' %}" href="{% url 'awareness:security_awareness' %}">Security Awareness</a></li>
+          {% if user.is_administrator %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_home' %}"><i class="bi bi-speedometer2 me-1"></i>Admin console</a></li>
+          {% endif %}
+        </ul>
+        <div class="py-2 py-lg-0">{% include "partials/user_menu.html" %}</div>
+      {% else %}
+        <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+          <li class="nav-item"><a class="nav-link {% active_nav 'core:home' %}" href="{% url 'core:home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link {% active_nav 'core:about' %}" href="{% url 'core:about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link {% active_nav 'awareness:security_awareness' %}" href="{% url 'awareness:security_awareness' %}">Security Awareness</a></li>
+          <li class="nav-item"><a class="nav-link {% active_nav 'awareness:quiz' %}" href="{% url 'awareness:quiz' %}">Quiz</a></li>
+        </ul>
+        <div class="d-flex gap-2 mt-3 mt-lg-0">
+          <a class="btn btn-outline-light btn-sm px-3" href="{% url 'authentication:login' %}"><i class="bi bi-box-arrow-in-right"></i>Sign in</a>
+          <a class="btn btn-primary btn-sm px-3" href="{% url 'accounts:register' %}">Get Started</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</nav>

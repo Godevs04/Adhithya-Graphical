@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}A Different Way to Authenticate{% endblock title %}
+{% block content %}
+<section class="hero py-5">
+  <span class="hero-glow glow-a"></span>
+  <span class="hero-glow glow-b"></span>
+  <span class="hero-glow glow-c"></span>
+  <div class="container-xl py-lg-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 hero-animate">
+        <div><span class="badge-pill mb-3"><span class="dot-live"></span>Click-point graphical passwords</span></div>
+        <h1 class="mb-3">A Different Way<br>to <span class="text-gradient">Authenticate.</span></h1>
+        <p class="lead mb-4">Replace hard-to-remember text passwords with a picture you recognise. Choose an image, click {{ GP_CLICK_POINTS }} secret points in your own order, and sign in by clicking them again. Every attempt is verified on the server, protected by encryption, account lockout and activity monitoring.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg"><i class="bi bi-rocket-takeoff"></i>Get Started</a>
+          <a href="{% url 'authentication:login' %}" class="btn btn-outline-light btn-lg"><i class="bi bi-box-arrow-in-right"></i>Sign in</a>
+        </div>
+        <div class="trust-row mt-4">
+          <span><i class="bi bi-lock-fill text-info"></i>Fernet-encrypted credentials</span>
+          <span><i class="bi bi-stopwatch text-info"></i>{{ policy.MAX_FAILED_ATTEMPTS }}-strike lockout</span>
+          <span><i class="bi bi-activity text-info"></i>Login monitoring</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          {% with showcase_images|first as hero %}
+            {% if hero %}<img src="{{ hero.image.url }}" alt="{{ hero.alt_text }}">{% else %}<img src="{% static 'images/hero-placeholder.svg' %}" alt="Example authentication image">{% endif %}
+          {% endwith %}
+          <span class="hero-dot p1">1</span>
+          <span class="hero-dot p2">2</span>
+          <span class="hero-dot p3">3</span>
+          <span class="hero-dot p4">4</span>
+          <span class="hero-dot p5">5</span>
+          <div class="hero-caption"><i class="bi bi-info-circle"></i> Illustration only – your real points are never shown on the login screen.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-xl">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="small-caps section-eyebrow mb-2">What is a graphical password?</div>
+        <h2 class="section-title mb-3">Your memory for pictures becomes your key</h2>
+        <p class="text-secondary">People recognise and recall images far more easily than random strings of characters. A <strong>click-based graphical password</strong> (the idea behind research systems such as PassPoints) asks you to remember a sequence of points on an image instead of a typed word.</p>
+        <p class="text-secondary mb-0">Your clicks are converted to positions relative to the picture, so they work at any screen size. A small tolerance circle around each point accepts natural variations in where you click.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-blue"><i class="bi bi-image"></i></div><h3 class="h6 fw-bold">Choose an image</h3>
+          <p class="small text-secondary mb-0">Pick from nature, animals, landscapes, buildings, flowers or abstract patterns.</p></div></div>
+          <div class="col-sm-6"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-violet"><i class="bi bi-123"></i></div><h3 class="h6 fw-bold">Order matters</h3>
+          <p class="small text-secondary mb-0">The same points clicked in a different order are rejected.</p></div></div>
+          <div class="col-sm-6"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-green"><i class="bi bi-bullseye"></i></div><h3 class="h6 fw-bold">Tolerance</h3>
+          <p class="small text-secondary mb-0">A click counts when it lands within {{ policy.TOLERANCE_PERCENT|floatformat:0 }}% of the image diagonal from your point.</p></div></div>
+          <div class="col-sm-6"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-amber"><i class="bi bi-eye-slash"></i></div><h3 class="h6 fw-bold">Nothing revealed</h3>
+          <p class="small text-secondary mb-0">The login page never draws or sends your stored points.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container-xl">
+    <div class="text-center mb-5">
+      <div class="small-caps section-eyebrow mb-2">How it works</div>
+      <h2 class="section-title">Three steps to a graphical password</h2>
+    </div>
+    <div class="row g-4 pt-3">
+      <div class="col-md-4"><div class="gp-card step-card"><span class="step-number">1</span><h3 class="h5 fw-bold mt-2"><i class="bi bi-person-plus me-2 text-primary"></i>Register</h3>
+      <p class="text-secondary mb-0">Create your account with your name, e-mail and a recovery password that protects sensitive changes.</p></div></div>
+      <div class="col-md-4"><div class="gp-card step-card"><span class="step-number">2</span><h3 class="h5 fw-bold mt-2"><i class="bi bi-hand-index me-2 text-primary"></i>Enroll {{ GP_CLICK_POINTS }} points</h3>
+      <p class="text-secondary mb-0">Select an image and click {{ GP_CLICK_POINTS }} memorable points in order, then repeat them once to confirm.</p></div></div>
+      <div class="col-md-4"><div class="gp-card step-card"><span class="step-number">3</span><h3 class="h5 fw-bold mt-2"><i class="bi bi-shield-check me-2 text-primary"></i>Sign in</h3>
+      <p class="text-secondary mb-0">Enter your username, click the same points on your image and the server verifies the sequence.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-xl">
+    <div class="text-center mb-5">
+      <div class="small-caps section-eyebrow mb-2">Security features</div>
+      <h2 class="section-title">Built with layered protection</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-blue"><i class="bi bi-safe2"></i></div><h3 class="h6 fw-bold">Encrypted credentials</h3>
+      <p class="small text-secondary mb-0">Click points are encrypted with Fernet (AES + HMAC) using a key stored outside the database.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-red"><i class="bi bi-lock"></i></div><h3 class="h6 fw-bold">Smart account lockout</h3>
+      <p class="small text-secondary mb-0">{{ policy.MAX_FAILED_ATTEMPTS }} consecutive failures lock the account for {{ policy.LOCKOUT_MINUTES }} minutes. Administrators can unlock early.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-amber"><i class="bi bi-speedometer"></i></div><h3 class="h6 fw-bold">Request throttling</h3>
+      <p class="small text-secondary mb-0">Rapid automated verification requests from one device are slowed down.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-green"><i class="bi bi-journal-check"></i></div><h3 class="h6 fw-bold">Activity monitoring</h3>
+      <p class="small text-secondary mb-0">Every success, failure and lockout is recorded – without ever storing clicked coordinates.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-violet"><i class="bi bi-incognito"></i></div><h3 class="h6 fw-bold">No account enumeration</h3>
+      <p class="small text-secondary mb-0">Unknown usernames still see a picture and receive the same generic error message.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="gp-card gp-card-body h-100 hover-lift"><div class="feature-icon tone-slate"><i class="bi bi-envelope-check"></i></div><h3 class="h6 fw-bold">Verified recovery</h3>
+      <p class="small text-secondary mb-0">Expiring, single-use e-mail links let you set a new graphical password safely.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="gp-card gp-card-body h-100">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-hand-thumbs-up text-success me-2"></i>Benefits</h2>
+          <ul class="check-list">
+            <li>Pictures are generally easier to remember than random characters.</li>
+            <li>No typing – works well with touch screens and mice.</li>
+            <li>Common dictionary words cannot be used as the password.</li>
+            <li>Tolerance makes the password independent of screen size.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="gp-card gp-card-body h-100">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-exclamation-triangle text-warning me-2"></i>Limitations (honestly stated)</h2>
+          <ul class="check-list warn">
+            <li>Someone watching your screen may learn your clicks (shoulder-surfing).</li>
+            <li>Users tend to pick popular "hot-spots", which attackers can guess.</li>
+            <li>Tolerance reduces the number of truly different passwords.</li>
+            <li>This is an educational system, not certified production software.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cta-band p-4 p-lg-5 mt-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+      <div>
+        <h2 class="fw-bold mb-1">Ready to try it?</h2>
+        <p class="mb-0 opacity-75">Create an account and enroll your graphical password in under two minutes.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg fw-bold">Create account</a>
+        <a href="{% url 'awareness:security_awareness' %}" class="btn btn-outline-light btn-lg">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

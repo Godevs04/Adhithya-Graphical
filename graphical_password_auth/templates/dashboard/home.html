@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Dashboard{% endblock title %}
+{% block content %}
+  <header class="page-header">
+    <div class="container-xl d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <div class="small-caps text-info mb-1">Dashboard</div>
+        <h1 class="mb-1">Welcome, {{ user.display_name }}</h1>
+        <p class="mb-0 opacity-75">Here is the security overview of your account.</p>
+      </div>
+      <a href="{% url 'authentication:change_password' %}" class="btn btn-outline-light"><i class="bi bi-key"></i>Change graphical password</a>
+    </div>
+  </header>
+  <div class="container-xl">
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="gp-card stat-card">
+          <div class="stat-icon tone-green"><i class="bi bi-check2-circle"></i></div>
+          <div>
+            <div class="stat-value" data-count>{{ success_count }}</div>
+            <div class="stat-label">Successful sign-ins</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="gp-card stat-card">
+          <div class="stat-icon tone-red"><i class="bi bi-x-circle"></i></div>
+          <div>
+            <div class="stat-value" data-count>{{ failure_count }}</div>
+            <div class="stat-label">Failed attempts (all time)</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="gp-card stat-card">
+          <div class="stat-icon tone-blue"><i class="bi bi-clock-history"></i></div>
+          <div class="min-w-0">
+            <div class="stat-value is-text text-truncate">
+              {% if previous_login %}{{ previous_login.timestamp|naturaltime }}{% else %}First sign-in{% endif %}
+            </div>
+            <div class="stat-label">Previous successful sign-in</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="gp-card stat-card">
+          <div class="stat-icon {% if credential %}tone-green{% else %}tone-amber{% endif %}"><i class="bi bi-shield-lock"></i></div>
+          <div>
+            <div class="stat-value is-text">
+              {% if credential %}Enrolled · v{{ credential.credential_version }}{% else %}Not enrolled{% endif %}
+            </div>
+            <div class="stat-label">Graphical password</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if not user.email_verified %}
+      <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 reveal">
+        <span class="d-flex align-items-center gap-2"><i class="bi bi-envelope-exclamation fs-5"></i>Your e-mail address is not verified yet. Verification lets you recover your account.</span>
+        <form method="post" action="{% url 'accounts:resend_verification' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-warning">Resend link</button>
+        </form>
+      </div>
+    {% endif %}
+    {% if lockout and lockout.failed_attempt_count %}
+      <div class="alert alert-danger d-flex align-items-center gap-2 mb-4 reveal">
+        <i class="bi bi-exclamation-octagon fs-5"></i>
+        <span>There {{ lockout.failed_attempt_count|pluralize:"was,were" }} {{ lockout.failed_attempt_count }} failed sign-in attempt{{ lockout.failed_attempt_count|pluralize }} since your last successful sign-in. If this wasn't you, consider changing your graphical password.</span>
+      </div>
+    {% endif %}
+
+    <div class="row g-4">
+      <div class="col-lg-4 d-flex flex-column gap-4">
+        <div class="gp-card">
+          <div class="gp-card-body d-flex align-items-center gap-3">
+            <span class="avatar avatar-lg">{{ user.initials }}</span>
+            <div class="min-w-0">
+              <div class="fw-bold fs-5 text-truncate">{{ user.display_name }}</div>
+              <div class="small text-secondary text-truncate">{{ user.email }}</div>
+              <div class="small text-secondary">Member since {{ user.date_joined|date:"M Y" }}</div>
+            </div>
+          </div>
+          <div class="border-top p-3 d-flex gap-2">
+            <a href="{% url 'accounts:profile' %}" class="btn btn-soft btn-sm flex-fill"><i class="bi bi-person"></i>My Profile</a>
+            <a href="{% url 'security:history' %}" class="btn btn-soft btn-sm flex-fill"><i class="bi bi-clock-history"></i>History</a>
+          </div>
+        </div>
+        <div class="gp-card overflow-hidden">
+          <div class="gp-card-header">
+            <h2><span class="card-icon tone-blue"><i class="bi bi-image"></i></span>Authentication image</h2>
+          </div>
+          {% if credential %}
+            <img src="{{ credential.authentication_image.image.url }}" alt="{{ credential.authentication_image.alt_text }}" class="w-100 ratio-3x2-cover" width="{{ credential.authentication_image.width }}" height="{{ credential.authentication_image.height }}">
+            <div class="gp-card-body">
+              <div class="fw-semibold">{{ credential.authentication_image.title }}</div>
+              <div class="small text-secondary">{{ credential.authentication_image.get_category_display }} · last changed {{ credential.updated_at|date:"d M Y" }}</div>
+            </div>
+          {% else %}
+            <div class="empty-state"><i class="bi bi-image"></i>No graphical password yet.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-8 d-flex flex-column gap-4">
+        <div class="gp-card">
+          <div class="gp-card-header">
+            <h2><span class="card-icon tone-red"><i class="bi bi-shield-exclamation"></i></span>Recent failed sign-in attempts</h2>
+            <a href="{% url 'security:history' %}?result=failed" class="link-arrow">View all<i class="bi bi-arrow-right"></i></a>
+          </div>
+          {% if recent_failures %}
+            <div class="table-responsive">
+              <table class="table table-gp">
+                <thead>
+                  <tr><th>When</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+                  {% for attempt in recent_failures %}
+                    <tr>
+                      <td>{{ attempt.timestamp|date:"d M Y, H:i" }}<span class="cell-sub">{{ attempt.timestamp|naturaltime }}</span></td>
+                      <td><span class="status-badge {% if attempt.event_type == 'ACCOUNT_LOCKED' %}status-warning{% else %}status-danger{% endif %}">{{ attempt.user_friendly_result }}</span></td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="empty-state"><i class="bi bi-emoji-smile"></i>No failed attempts recorded.</div>
+          {% endif %}
+        </div>
+
+        <div class="row g-4 flex-grow-1">
+          <div class="col-md-7">
+            <div class="gp-card h-100">
+              <div class="gp-card-header">
+                <h2><span class="card-icon tone-violet"><i class="bi bi-activity"></i></span>Recent security activity</h2>
+              </div>
+              <div class="gp-card-body">
+                {% if recent_activity %}
+                  <ul class="timeline">
+                    {% for event in recent_activity %}
+                      <li>
+                        <div class="fw-semibold small">{{ event.get_event_type_display }}</div>
+                        <div class="small text-secondary">{{ event.timestamp|date:"d M Y, H:i" }}</div>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <div class="empty-state"><i class="bi bi-journal"></i>No activity yet.</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="gp-card h-100 d-flex flex-column">
+              <div class="gp-card-header">
+                <h2><span class="card-icon tone-amber"><i class="bi bi-lightbulb"></i></span>Recommendations</h2>
+              </div>
+              <div class="gp-card-body d-flex flex-column flex-grow-1">
+                <ul class="check-list small mb-3">
+                  <li>Shield your screen when clicking your points.</li>
+                  <li>Avoid the most eye-catching spots on the image.</li>
+                  <li>Change your graphical password if you see unknown failures.</li>
+                  {% if not user.email_verified %}<li>Verify your e-mail to enable account recovery.</li>{% endif %}
+                </ul>
+                <a href="{% url 'awareness:quiz' %}" class="btn btn-soft btn-sm w-100 mt-auto"><i class="bi bi-patch-question"></i>{% if latest_quiz %}Retake quiz (last: {{ latest_quiz.score }}%){% else %}Take the security quiz{% endif %}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}

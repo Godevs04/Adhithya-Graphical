@@ -1,0 +1,110 @@
+{% load ui_extras %}
+<form method="get" class="gp-card mb-4" id="date-filter">
+  <div class="filter-bar border-0">
+    <div class="d-flex align-items-center gap-2">
+      <label class="small fw-semibold text-secondary" for="start">From</label>
+      <input type="date" class="form-control" id="start" name="start" value="{{ summary.start|date:'Y-m-d' }}">
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <label class="small fw-semibold text-secondary" for="end">To</label>
+      <input type="date" class="form-control" id="end" name="end" value="{{ summary.end|date:'Y-m-d' }}">
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i>Apply</button>
+    <a href="?" class="btn btn-light">Last 30 days</a>
+    <span class="ms-auto small text-secondary d-flex align-items-center gap-1"><i class="bi bi-database"></i>Calculated live from {% if scope == 'personal' %}your{% else %}all{% endif %} recorded login attempts.</span>
+  </div>
+</form>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="gp-card metric-card">
+      <div class="stat-label"><i class="bi bi-arrow-left-right me-1"></i>Login attempts</div>
+      <div class="stat-value" data-metric="total" data-count>{{ summary.total }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="gp-card metric-card">
+      <div class="stat-label"><i class="bi bi-check2-circle me-1"></i>Successful</div>
+      <div class="stat-value text-success" data-metric="successful" data-count>{{ summary.successful }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="gp-card metric-card">
+      <div class="stat-label"><i class="bi bi-x-circle me-1"></i>Failed</div>
+      <div class="stat-value text-danger" data-metric="failed" data-count>{{ summary.failed }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="gp-card metric-card">
+      <div class="stat-label"><i class="bi bi-percent me-1"></i>Success rate</div>
+      <div class="stat-value" data-metric="rate" data-count>{% if summary.success_rate is not None %}{{ summary.success_rate }}%{% else %}–{% endif %}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="gp-card metric-card">
+      <div class="stat-label text-truncate"><i class="bi bi-stopwatch me-1"></i>Avg. completion</div>
+      <div class="stat-value" data-metric="avg" data-count>{% if summary.avg_completion_seconds is not None %}{{ summary.avg_completion_seconds }} s{% else %}–{% endif %}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="gp-card metric-card">
+      <div class="stat-label"><i class="bi bi-lock me-1"></i>Lockout events</div>
+      <div class="stat-value text-warning" data-metric="lockouts" data-count>{{ summary.lockout_events }}</div>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="gp-card h-100">
+      <div class="gp-card-header"><h2>Daily authentication attempts</h2>
+      <span class="small text-secondary">{{ summary.start|date:"d M" }} – {{ summary.end|date:"d M Y" }}</span></div>
+      <div class="gp-card-body"><div class="chart-box"><canvas id="evalDaily" aria-label="Daily successful and failed attempts chart" role="img"></canvas></div></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="gp-card h-100">
+      <div class="gp-card-header"><h2>Failure reasons</h2>
+      </div>
+      <div class="gp-card-body">
+        {% if summary.failure_reasons %}
+          <ul class="list-unstyled mb-0">
+            {% for r in summary.failure_reasons %}
+              <li class="d-flex justify-content-between align-items-center py-2 border-bottom small">
+                <span>{{ r.label }}</span><span class="status-badge status-danger">{{ r.count }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="empty-state"><i class="bi bi-emoji-smile"></i>No failures in this period.</div>
+        {% endif %}
+        <p class="small text-secondary mt-3 mb-0">Average time for successful sign-ins: <strong>{% if summary.avg_success_seconds is not None %}{{ summary.avg_success_seconds }} s{% else %}–{% endif %}</strong> ({{ summary.timed_attempts }} timed attempt{{ summary.timed_attempts|pluralize }}). Blocked while locked: <strong>{{ summary.blocked }}</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="gp-card">
+  <div class="gp-card-header"><h2><span class="card-icon tone-amber"><i class="bi bi-exclamation-diamond"></i></span>Limitations of graphical authentication</h2>
+  </div>
+  <div class="gp-card-body">
+    <div class="row g-4 small text-secondary">
+      <div class="col-md-4">
+        <div class="d-flex gap-3">
+          <span class="card-icon tone-red"><i class="bi bi-eye"></i></span>
+          <div><strong class="text-body d-block mb-1">Observation attacks</strong>Clicks are visible actions. A person or camera watching the screen may record the sequence (shoulder-surfing). Hiding markers reduces, but does not remove, this risk.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="d-flex gap-3">
+          <span class="card-icon tone-violet"><i class="bi bi-lightbulb"></i></span>
+          <div><strong class="text-body d-block mb-1">Memorability</strong>Users may forget the exact points or their order, especially with several accounts or long gaps between sign-ins; completion time above shows the effort involved.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="d-flex gap-3">
+          <span class="card-icon tone-blue"><i class="bi bi-bullseye"></i></span>
+          <div><strong class="text-body d-block mb-1">Guessing &amp; hot-spots</strong>Many users choose the same salient points. Tolerance also merges nearby clicks, reducing the effective password space. Lockout and throttling slow guessing but cannot remove it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ summary.daily|json_script:"eval-daily" }}

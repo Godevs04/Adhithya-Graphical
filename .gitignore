@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+graphical_password_auth/db.sqlite3
+graphical_password_auth/staticfiles/
+graphical_password_auth/media/authentication_images/
+graphical_password_auth/test_results/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Generated build artefacts
+FINAL_SUBMISSION/
+graphical_password_auth/test_db.sqlite3

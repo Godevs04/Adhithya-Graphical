@@ -1,0 +1,135 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static humanize %}
+{% block title %}Admin Dashboard{% endblock title %}
+{% block admin_title %}Security Overview{% endblock admin_title %}
+{% block admin_actions %}
+  <a href="{% url 'dashboard:admin_analytics' %}" class="btn btn-light btn-sm"><i class="bi bi-graph-up"></i>Analytics</a>
+  <a href="{% url 'dashboard:admin_image_add' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i>Add image</a>
+{% endblock admin_actions %}
+{% block admin_content %}
+  <div class="row g-3 mb-4" id="admin-stat-cards">
+    {% for card in stat_cards %}
+      <div class="col-sm-6 col-xl-3">
+        {% if card.url %}<a href="{{ card.url }}" class="text-decoration-none text-reset d-block h-100">{% endif %}
+        <div class="gp-card stat-card">
+          <div class="stat-icon {{ card.tone }}"><i class="bi {{ card.icon }}"></i></div>
+          <div class="min-w-0">
+            <div class="stat-value" data-count>{{ card.value }}</div>
+            <div class="stat-label text-truncate">{{ card.label }}</div>
+          </div>
+        </div>
+        {% if card.url %}</a>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-xl-4">
+      <div class="gp-card h-100">
+        <div class="gp-card-header"><h2>Successful vs failed attempts</h2>
+        </div>
+        <div class="gp-card-body">
+          <div class="chart-box">
+            <canvas id="adminOutcome" role="img" aria-label="Successful versus failed attempts"></canvas>
+            <div class="chart-center">
+              <div>
+                <div class="value">{% if stats.total_attempts %}{% widthratio stats.successful_attempts stats.total_attempts 100 %}%{% else %}–{% endif %}</div>
+                <div class="label">success rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-8">
+      <div class="gp-card h-100">
+        <div class="gp-card-header"><h2>Daily login activity</h2>
+        <span class="small text-secondary">Last 14 days</span></div>
+        <div class="gp-card-body"><div class="chart-box"><canvas id="adminDaily" role="img" aria-label="Daily login activity"></canvas></div></div>
+      </div>
+    </div>
+    <div class="col-xl-6">
+      <div class="gp-card h-100">
+        <div class="gp-card-header"><h2>User registrations</h2>
+        <span class="small text-secondary">Last 30 days</span></div>
+        <div class="gp-card-body"><div class="chart-box sm"><canvas id="adminRegistrations" role="img" aria-label="User registrations"></canvas></div></div>
+      </div>
+    </div>
+    <div class="col-xl-6">
+      <div class="gp-card h-100">
+        <div class="gp-card-header"><h2>Image category distribution</h2>
+        <span class="small text-secondary">Images and enrolled users</span></div>
+        <div class="gp-card-body"><div class="chart-box sm"><canvas id="adminCategories" role="img" aria-label="Image category distribution"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-xl-8">
+      <div class="gp-card">
+        <div class="gp-card-header">
+          <h2>Latest authentication events</h2>
+          <a href="{% url 'dashboard:admin_activity' %}" class="link-arrow">View all<i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-gp">
+            <thead>
+              <tr><th>Time</th><th>Account</th><th>Event</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              {% for a in recent_attempts %}
+                <tr>
+                  <td class="text-secondary">{{ a.timestamp|naturaltime }}</td>
+                  <td class="fw-semibold">{{ a.attempted_username|default:"—" }}</td>
+                  <td>{{ a.get_event_type_display }}</td>
+                  <td>
+                    {% if a.success %}
+                      <span class="status-badge status-success">Success</span>
+                    {% else %}
+                      <span class="status-badge {% if a.event_type == 'ACCOUNT_LOCKED' %}status-warning{% else %}status-danger{% endif %}">{{ a.get_safe_failure_reason_display|default:"Failed" }}</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4"><div class="empty-state"><i class="bi bi-inbox"></i>No events yet.</div></td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="gp-card">
+        <div class="gp-card-header"><h2><span class="card-icon tone-amber"><i class="bi bi-lock"></i></span>Locked right now</h2>
+        </div>
+        <div class="gp-card-body">
+          {% for l in locked %}
+            <div class="d-flex justify-content-between align-items-center gap-2 py-2{% if not forloop.last %} border-bottom{% endif %}">
+              <div class="user-cell min-w-0">
+                <span class="avatar avatar-sm">{{ l.user.initials }}</span>
+                <div class="min-w-0">
+                  <div class="fw-semibold text-truncate">{{ l.user.username }}</div>
+                  <div class="small text-secondary">until {{ l.lockout_until|date:"H:i:s" }}</div>
+                </div>
+              </div>
+              <form method="post" action="{% url 'dashboard:admin_unlock' l.user.pk %}" data-confirm="Unlock {{ l.user.username }} now?" data-confirm-label="Unlock">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-soft"><i class="bi bi-unlock"></i>Unlock</button>
+              </form>
+            </div>
+          {% empty %}
+            <div class="empty-state py-3"><i class="bi bi-unlock"></i>No accounts are locked.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ stats|json_script:"admin-stats" }}
+  {{ daily|json_script:"admin-daily" }}
+  {{ registrations|json_script:"admin-registrations" }}
+  {{ categories|json_script:"admin-categories" }}
+{% endblock admin_content %}
+{% block extra_js %}
+  <script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
+  <script src="{% static 'js/charts.js' %}"></script>
+{% endblock extra_js %}

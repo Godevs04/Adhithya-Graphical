@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Check your e-mail{% endblock title %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card text-center">
+      <div class="gp-card gp-card-body p-5">
+        <div class="feature-icon tone-green mx-auto"><i class="bi bi-envelope-check"></i></div>
+        <h1 class="h3 fw-bold">Check your inbox</h1>
+        <p class="text-secondary">If an active account uses that e-mail address, a recovery link has been sent. The link expires in 30 minutes and works only once.</p>
+        <p class="small text-secondary mb-4"><i class="bi bi-terminal me-1"></i>Local demonstration: e-mails are printed in the terminal running <span class="code-chip">manage.py runserver</span>.</p>
+        <a href="{% url 'authentication:login' %}" class="btn btn-primary">Back to sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Account Recovery{% endblock title %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card">
+      <div class="text-center mb-4">
+        <div class="feature-icon tone-amber mx-auto"><i class="bi bi-life-preserver"></i></div>
+        <h1 class="h2 fw-bold">Recover your account</h1>
+        <p class="text-secondary">Forgot your points or image? Enter your registered e-mail address. If an account exists, we will send a secure link (valid for 30 minutes) to set a new graphical password.</p>
+      </div>
+      <div class="gp-card gp-card-body p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/form_field.html" with field=form.email %}
+          <button type="submit" class="btn btn-primary w-100"><i class="bi bi-envelope-arrow-up me-1"></i>Send recovery link</button>
+        </form>
+      </div>
+      <p class="small text-secondary text-center mt-3"><i class="bi bi-info-circle me-1"></i>Your previous graphical password is never shown or sent by e-mail.</p>
+      <p class="text-center"><a href="{% url 'authentication:login' %}">Back to sign in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock content %}

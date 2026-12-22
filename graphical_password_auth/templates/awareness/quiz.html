@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Security Quiz{% endblock title %}
+{% block content %}
+<header class="page-header"><div class="container-xl"><div class="small-caps text-info mb-1">Security awareness</div><h1>Security Quiz</h1>
+<p class="mb-0 opacity-75">Educational only – your answers never interact with real credentials.</p></div></header>
+<div class="container-xl">
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-8" id="quiz-root" data-submit-url="{% url 'awareness:quiz_submit' %}">
+      {% if quiz_data %}
+      <div class="gp-card gp-card-body p-4 p-md-5" id="quiz-card">
+        <div class="d-flex justify-content-between small text-secondary mb-2"><span id="quiz-number"></span><span><i class="bi bi-lightning-charge me-1"></i>Instant feedback</span></div>
+        <div class="progress progress-thin mb-4"><div class="progress-bar" id="quiz-bar"></div></div>
+        <h2 class="h4 fw-bold mb-4" id="quiz-question"></h2>
+        <div id="quiz-options"></div>
+        <div id="quiz-feedback" class="alert mt-3" hidden></div>
+        <div class="text-end"><button type="button" class="btn btn-primary mt-2" id="quiz-next" hidden></button></div>
+      </div>
+      <div class="gp-card gp-card-body p-5 text-center" id="quiz-result" hidden>
+        <div class="feature-icon tone-green mx-auto"><i class="bi bi-trophy"></i></div>
+        <div class="small-caps text-secondary">Your score</div>
+        <div class="display-4 fw-bold text-primary" data-score></div>
+        <p class="text-secondary" data-detail></p>
+        <a href="{% url 'awareness:quiz' %}" class="btn btn-soft">Try again</a>
+        <a href="{% url 'awareness:security_awareness' %}" class="btn btn-primary ms-2">Review topics</a>
+      </div>
+      {% else %}
+      <div class="gp-card empty-state"><i class="bi bi-patch-question"></i>No quiz questions are available.</div>
+      {% endif %}
+      <form hidden>{% csrf_token %}</form>
+    </div>
+    {% if previous_results %}
+    <div class="col-lg-4">
+      <div class="gp-card"><div class="gp-card-header"><h2>Your previous results</h2>
+      </div>
+        <ul class="list-unstyled mb-0 p-3">{% for r in previous_results %}<li class="d-flex justify-content-between py-2 border-bottom small"><span>{{ r.completed_at|date:"d M Y, H:i" }}</span><span class="fw-bold">{{ r.score }}% ({{ r.correct_answers }}/{{ r.total_questions }})</span></li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{{ quiz_data|json_script:"quiz-data" }}
+{% endblock content %}
+{% block extra_js %}<script src="{% static 'js/quiz.js' %}"></script>{% endblock extra_js %}

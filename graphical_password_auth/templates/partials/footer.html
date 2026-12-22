@@ -1,0 +1,31 @@
+<footer class="gp-footer">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="brand-mark"><i class="bi bi-fingerprint"></i></span>
+          <span class="brand-text">Graphi<span>Pass</span></span>
+        </div>
+        <p class="small mb-0">Graphical Password Authentication System with Secure Click-Point Verification and Login Activity Monitoring. An academic project – not a certified production authentication product.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="text-white small-caps">Explore</h6>
+        <ul class="list-unstyled small mb-0">
+          <li><a href="{% url 'core:about' %}">About the project</a></li>
+          <li><a href="{% url 'awareness:security_awareness' %}">Security awareness</a></li>
+          <li><a href="{% url 'awareness:quiz' %}">Security quiz</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <h6 class="text-white small-caps">Account</h6>
+        <ul class="list-unstyled small mb-0">
+          <li><a href="{% url 'authentication:login' %}">Graphical sign in</a></li>
+          <li><a href="{% url 'accounts:recovery' %}">Account recovery</a></li>
+          <li><a href="{% url 'dashboard:admin_login' %}">Administrator sign in</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary opacity-25 my-4">
+    <p class="small mb-0 text-center">Built with Django, Bootstrap 5, HTML Canvas and Chart.js · Sample photographs from Unsplash (see attribution).</p>
+  </div>
+</footer>

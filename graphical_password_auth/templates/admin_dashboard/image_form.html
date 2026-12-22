@@ -1,0 +1,41 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% block title %}{% if image %}Edit image{% else %}Add image{% endif %}{% endblock title %}
+{% block admin_eyebrow %}Image Management{% endblock admin_eyebrow %}
+{% block admin_title %}{% if image %}Edit “{{ image.title }}”{% else %}Add authentication image{% endif %}{% endblock admin_title %}
+{% block admin_actions %}<a href="{% url 'dashboard:admin_images' %}" class="btn btn-light btn-sm"><i class="bi bi-arrow-left me-1"></i>Back to images</a>{% endblock admin_actions %}
+{% block admin_content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="gp-card gp-card-body">
+      <form method="post" enctype="multipart/form-data" novalidate id="image-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="row">
+          <div class="col-md-7">{% include "partials/form_field.html" with field=form.title %}</div>
+          <div class="col-md-5">{% include "partials/form_field.html" with field=form.category %}</div>
+        </div>
+        {% include "partials/form_field.html" with field=form.image %}
+        {% include "partials/form_field.html" with field=form.description %}
+        <div class="row">
+          <div class="col-md-6">{% include "partials/form_field.html" with field=form.alt_text %}</div>
+          <div class="col-md-6">{% include "partials/form_field.html" with field=form.attribution %}</div>
+        </div>
+        <div class="form-check form-switch mb-4">{{ form.is_active }}<label class="form-check-label" for="{{ form.is_active.id_for_label }}">Active (visible in the gallery)</label></div>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Save image</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    {% if image %}<div class="gp-card overflow-hidden mb-3"><img src="{{ image.image.url }}" alt="{{ image.alt_text }}" class="w-100"><div class="gp-card-body small text-secondary">{{ image.width }}×{{ image.height }} px · used by {{ in_use }} user{{ in_use|pluralize }}</div></div>{% endif %}
+    <div class="gp-card gp-card-body small text-secondary">
+      <h2 class="h6 fw-bold text-body">Upload rules</h2>
+      <ul class="ps-3 mb-0">
+        <li>JPEG, PNG or WEBP – checked by opening the file with Pillow, not just by its name.</li>
+        <li>Maximum {{ max_mb }} MB; minimum 400×300 pixels.</li>
+        <li>Images with plenty of distinct details make better graphical passwords.</li>
+        <li>An image already used by enrolled users cannot have its file replaced; deactivate it instead.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock admin_content %}

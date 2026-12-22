@@ -1,0 +1,35 @@
+flowchart TB
+    U(["User"])
+    P31(("3.1<br/>Receive identifier"))
+    P32(("3.2<br/>Select image<br/>(real or decoy)"))
+    P33(("3.3<br/>Throttle +<br/>challenge check"))
+    P34(("3.4<br/>Validate points<br/>(count, range)"))
+    P35(("3.5<br/>Check lockout"))
+    P36(("3.6<br/>Decrypt stored<br/>sequence"))
+    P37(("3.7<br/>Compare image,<br/>order, tolerance"))
+    P38(("3.8<br/>Update counter /<br/>lock account"))
+    P39(("3.9<br/>Create session"))
+    D1[("D1 User")]
+    D3[("D3 GraphicalCredential")]
+    D4[("D4 LoginAttempt")]
+    D5[("D5 AccountLockout")]
+    C[("Session + cache")]
+    U -->|"username / e-mail"| P31 --> P32
+    D1 --> P32
+    D3 --> P32
+    P32 -->|"challenge (identifier, image id)"| C
+    P32 -->|"image"| U
+    U -->|"image id + 5 points + time"| P33
+    C --> P33 --> P34 --> P35
+    D5 --> P35
+    P35 -->|"locked → blocked"| D4
+    P35 -->|"not locked"| P36
+    D3 --> P36 -->|"enrolled points (memory only)"| P37
+    P37 -->|"match"| P39
+    P37 -->|"no match"| P38
+    P38 --> D5
+    P38 -->|"failure record"| D4
+    P39 -->|"reset counter"| D5
+    P39 -->|"success record"| D4
+    P39 -->|"session cookie, redirect"| U
+    P38 -->|"generic error / locked message"| U

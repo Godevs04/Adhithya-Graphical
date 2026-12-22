@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Create your account{% endblock title %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card wide">
+      <div class="text-center mb-4">
+        <div class="stepper mb-3">
+          <span class="step current"><i class="bi bi-1-circle-fill"></i>Account details</span>
+          <i class="bi bi-chevron-right text-secondary"></i>
+          <span class="step"><i class="bi bi-2-circle"></i>Graphical password</span>
+        </div>
+        <h1 class="h2 fw-bold">Create your account</h1>
+        <p class="text-secondary mb-0">You will choose an image and your {{ GP_CLICK_POINTS }} secret points on the next step.</p>
+      </div>
+      <div class="gp-card gp-card-body p-4 p-md-5">
+        <form method="post" novalidate id="register-form">
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="row">
+            <div class="col-md-6">{% include "partials/form_field.html" with field=form.full_name %}</div>
+            <div class="col-md-6">{% include "partials/form_field.html" with field=form.username %}</div>
+            <div class="col-md-6">{% include "partials/form_field.html" with field=form.email %}</div>
+            <div class="col-md-6">{% include "partials/form_field.html" with field=form.mobile_number %}</div>
+          </div>
+          <div class="form-section mb-3">
+            <div class="d-flex gap-2 align-items-start mb-2">
+              <i class="bi bi-shield-lock text-primary fs-5"></i>
+              <div class="small text-secondary">Your everyday sign-in uses your <strong>graphical password</strong>. The recovery password below is stored as a secure hash and is only asked for when you change your graphical password.</div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">{% include "partials/form_field.html" with field=form.recovery_password %}</div>
+              <div class="col-md-6">{% include "partials/form_field.html" with field=form.recovery_password_confirm %}</div>
+            </div>
+          </div>
+          <div class="form-check mb-4">
+            {{ form.accept_terms }}
+            <label class="form-check-label small" for="{{ form.accept_terms.id_for_label }}">{{ form.accept_terms.label }}</label>
+            {{ form.accept_terms.errors }}
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Continue to graphical password <i class="bi bi-arrow-right"></i></button>
+        </form>
+      </div>
+      <p class="text-center mt-4 text-secondary">Already registered? <a href="{% url 'authentication:login' %}" class="fw-semibold">Sign in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock content %}

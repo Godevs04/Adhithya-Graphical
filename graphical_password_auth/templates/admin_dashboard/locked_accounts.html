@@ -1,0 +1,67 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% block title %}Locked Accounts{% endblock title %}
+{% block admin_eyebrow %}Security monitoring{% endblock admin_eyebrow %}
+{% block admin_title %}Locked Accounts{% endblock admin_title %}
+{% block admin_content %}
+  <div class="gp-card mb-4">
+    <div class="gp-card-header">
+      <h2><span class="card-icon tone-amber"><i class="bi bi-lock-fill"></i></span>Currently locked</h2>
+      <span class="status-badge {% if locked %}status-warning{% else %}status-success{% endif %}">{{ locked|length }} locked</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-gp" id="locked-table">
+        <thead>
+          <tr><th>User</th><th>Failed attempts</th><th>Locked at</th><th>Locked until</th><th>Remaining</th><th class="text-end">Action</th></tr>
+        </thead>
+        <tbody>
+          {% for l in locked %}
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <span class="avatar avatar-sm">{{ l.user.initials }}</span>
+                  <div><div class="fw-semibold">{{ l.user.username }}</div><span class="cell-sub">{{ l.user.email }}</span></div>
+                </div>
+              </td>
+              <td>{{ l.failed_attempt_count }}</td>
+              <td>{{ l.locked_at|date:"d M Y" }}<span class="cell-sub">{{ l.locked_at|date:"H:i:s" }}</span></td>
+              <td>{{ l.lockout_until|date:"d M Y" }}<span class="cell-sub">{{ l.lockout_until|date:"H:i:s" }}</span></td>
+              <td><span class="status-badge status-warning"><i class="bi bi-hourglass-split"></i>{{ l.seconds_remaining }} s</span></td>
+              <td class="text-end">
+                <form method="post" action="{% url 'dashboard:admin_unlock' l.user.pk %}" data-confirm="Unlock {{ l.user.username }} before the lockout expires? Their failure counter will be reset." data-confirm-title="Unlock account" data-confirm-label="Unlock">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-primary unlock-btn"><i class="bi bi-unlock"></i>Unlock</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6"><div class="empty-state"><i class="bi bi-unlock"></i>No accounts are locked right now. Locks expire automatically.</div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="gp-card">
+    <div class="gp-card-header"><h2><span class="card-icon tone-blue"><i class="bi bi-clock-history"></i></span>Lockout history</h2>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-gp">
+        <thead>
+          <tr><th>User</th><th>Total lockouts</th><th>Most recent lock</th><th>Current counter</th><th>State</th></tr>
+        </thead>
+        <tbody>
+          {% for l in history %}
+            <tr>
+              <td class="fw-semibold">{{ l.user.username }}</td>
+              <td>{{ l.total_lockouts }}</td>
+              <td>{{ l.locked_at|date:"d M Y, H:i"|default:"(expired / cleared)" }}</td>
+              <td>{{ l.failed_attempt_count }}</td>
+              <td>{% if l.is_currently_locked %}<span class="status-badge status-warning">Locked</span>{% else %}<span class="status-badge status-success">Unlocked</span>{% endif %}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5"><div class="empty-state"><i class="bi bi-journal"></i>No account has been locked yet.</div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock admin_content %}

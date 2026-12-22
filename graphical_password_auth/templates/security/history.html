@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Security History{% endblock title %}
+{% block content %}
+<header class="page-header"><div class="container-xl"><div class="small-caps text-info mb-1">Security</div><h1>Security History</h1>
+<p class="mb-0 opacity-75">Every sign-in attempt on your account. Clicked coordinates are never recorded.</p></div></header>
+<div class="container-xl">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="gp-card">
+        <div class="gp-card-header">
+          <h2><i class="bi bi-list-check me-2 text-primary"></i>Sign-in attempts</h2>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Filter results">
+            <a href="?" class="btn {% if not result %}btn-primary{% else %}btn-light border{% endif %}">All</a>
+            <a href="?result=success" class="btn {% if result == 'success' %}btn-primary{% else %}btn-light border{% endif %}">Successful</a>
+            <a href="?result=failed" class="btn {% if result == 'failed' %}btn-primary{% else %}btn-light border{% endif %}">Failed</a>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-gp" id="history-table">
+            <thead><tr><th>Date &amp; time</th><th>Result</th><th>Type</th><th>Lockout</th></tr></thead>
+            <tbody>
+              {% for attempt in page_obj %}
+              <tr>
+                <td>{{ attempt.timestamp|date:"d M Y, H:i:s" }}<div class="small text-secondary">{{ attempt.timestamp|naturaltime }}</div></td>
+                <td><span class="status-badge {% if attempt.success %}status-success{% elif attempt.event_type == 'ACCOUNT_LOCKED' %}status-warning{% else %}status-danger{% endif %}">{{ attempt.user_friendly_result }}</span></td>
+                <td class="small">{{ attempt.get_event_type_display }}</td>
+                <td>{% if attempt.lockout_status %}<i class="bi bi-lock-fill text-warning" title="Account locked"></i>{% else %}<span class="text-secondary">–</span>{% endif %}</td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="4"><div class="empty-state"><i class="bi bi-inbox"></i>No attempts recorded.</div></td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% include "partials/pagination.html" %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="gp-card">
+        <div class="gp-card-header"><h2><i class="bi bi-activity me-2 text-primary"></i>Account activity</h2>
+        </div>
+        <div class="gp-card-body">
+          {% if activity %}
+          <ul class="timeline">{% for event in activity %}<li><div class="fw-semibold small">{{ event.get_event_type_display }}</div><div class="small text-secondary">{{ event.timestamp|date:"d M Y, H:i" }}</div></li>{% endfor %}</ul>
+          {% else %}<div class="empty-state"><i class="bi bi-journal"></i>No activity yet.</div>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

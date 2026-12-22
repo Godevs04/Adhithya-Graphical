@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Choose your image{% endblock title %}
+{% block content %}
+<header class="page-header">
+  <div class="container-xl">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <span class="phase-pill tone-blue"><i class="bi bi-images"></i> {% if purpose == 'recovery' %}Account recovery{% elif purpose == 'change' %}Change graphical password{% else %}Graphical password enrollment{% endif %}</span>
+    </div>
+    <h1>Choose your authentication image</h1>
+    <p class="mb-0 opacity-75">Hi {{ enroll_user.display_name }} – pick a picture with plenty of details you can remember. You will click {{ GP_CLICK_POINTS }} points on it next.</p>
+  </div>
+</header>
+<div class="container-xl">
+  <div class="gp-card gp-card-body mb-4">
+    <div class="filter-chips d-flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+      <a href="{% url 'authentication:enroll' %}" class="btn btn-sm {% if not active_category %}btn-primary{% else %}btn-light border{% endif %}">All images</a>
+      {% for value, label in categories %}
+        <a href="?category={{ value }}" class="btn btn-sm {% if active_category == value %}btn-primary{% else %}btn-light border{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="row g-4">
+    {% for image in images %}
+      <div class="col-sm-6 col-lg-4 col-xl-3">
+        <article class="gp-card gallery-card hover-lift">
+          <div class="thumb"><img src="{{ image.image.url }}" alt="{{ image.alt_text }}" loading="lazy"></div>
+          <div class="body">
+            <span class="category-chip mb-2 align-self-start">{{ image.get_category_display }}</span>
+            <h2 class="h6 fw-bold mb-1">{{ image.title }}</h2>
+            <p class="small text-secondary text-truncate-2 mb-3">{{ image.description }}</p>
+            <a href="?image={{ image.pk }}" class="btn btn-primary btn-sm mt-auto select-image" data-image-id="{{ image.pk }}">Select this image <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="gp-card empty-state"><i class="bi bi-images"></i>No images are available in this category.</div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

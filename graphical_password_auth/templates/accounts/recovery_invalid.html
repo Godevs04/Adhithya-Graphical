@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Invalid recovery link{% endblock title %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card text-center">
+      <div class="gp-card gp-card-body p-5">
+        <div class="feature-icon tone-red mx-auto"><i class="bi bi-link-45deg"></i></div>
+        <h1 class="h3 fw-bold">This link is no longer valid</h1>
+        <p class="text-secondary">Recovery links expire after 30 minutes and stop working once a new graphical password has been set.</p>
+        <a href="{% url 'accounts:recovery' %}" class="btn btn-primary">Request a new link</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

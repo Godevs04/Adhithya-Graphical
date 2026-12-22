@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+db.sqlite3
+staticfiles/
+media/authentication_images/
+test_results/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Generated build artefacts
+FINAL_SUBMISSION/
+test_db.sqlite3

@@ -1,0 +1,11 @@
+flowchart LR
+    U(["User"])
+    A(["Administrator"])
+    E(["E-mail service<br/>(console / SMTP)"])
+    S(("0<br/>Graphical Password<br/>Authentication System"))
+    U -->|"registration details, image choice,<br/>click points, recovery request"| S
+    S -->|"login result, dashboard,<br/>login history, quiz feedback"| U
+    A -->|"admin credentials, image uploads,<br/>activate/deactivate, unlock"| S
+    S -->|"statistics, charts, activity logs,<br/>locked accounts, audit logs"| A
+    S -->|"verification and recovery links"| E
+    E -->|"e-mail message"| U

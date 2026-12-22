@@ -1,0 +1,11 @@
+flowchart TD
+    A([User opens /login/]) --> B[/"Username or e-mail"/]
+    B --> C["Image shown (real or decoy)"]
+    C --> D[/"5 clicks → normalised (x, y) ∈ [0, 1]"/]
+    D --> E["For i = 1..5:<br/>dᵢ = √((Δx·W)² + (Δy·H)²) / √(W² + H²)"]
+    E --> F{"image matches AND<br/>all dᵢ ≤ 0.05?"}
+    F -- Yes --> G["Authenticated session"] --> H([Dashboard])
+    F -- No --> I["consecutive failures + 1"]
+    I --> J{"failures ≥ 5?"}
+    J -- No --> K["Generic error"] --> D
+    J -- Yes --> L["Lock account 5 minutes"] --> M([Wait / admin unlock])

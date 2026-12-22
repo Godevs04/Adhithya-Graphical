@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph Device["User device (desktop / laptop / mobile)"]
+        BR["Web browser<br/>Chrome · Edge · Firefox · Safari"]
+    end
+    subgraph Laptop["Student laptop / server (Windows or macOS or Linux)"]
+        subgraph Py["Python 3.11+ virtual environment (.venv)"]
+            RS["Django development server<br/>manage.py runserver :8000"]
+            APP["GraphiPass Django project"]
+        end
+        FS1[("db.sqlite3")]
+        FS2[("media/authentication_images/")]
+        FS3[("static/ (Bootstrap, Icons, Chart.js – local)")]
+        FS4[/".env (secrets, not in Git)"/]
+        MAIL["Console e-mail backend<br/>(SMTP optional)"]
+    end
+    BR <-->|"HTTP (HTTPS in production)"| RS
+    RS --> APP
+    APP --> FS1
+    APP --> FS2
+    APP --> FS3
+    APP -.-> FS4
+    APP --> MAIL

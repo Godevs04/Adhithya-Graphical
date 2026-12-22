@@ -1,0 +1,41 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant B as Browser (login.js)
+    participant V as Views
+    participant T as Throttle (cache)
+    participant S as attempt_graphical_login()
+    participant L as Lockout service
+    participant C as Fernet
+    participant DB as SQLite
+    U->>B: enter username / e-mail
+    B->>V: POST /login/
+    V->>DB: find user + credential
+    V->>V: real image or HMAC decoy image
+    V-->>B: 302 → /graphical-login/ (session challenge)
+    B-->>U: show image (no points revealed)
+    U->>B: click 5 points
+    B->>V: POST /graphical-verify/ JSON {image_id, points, duration_ms}
+    V->>T: is_throttled(IP)?
+    T-->>V: no
+    V->>V: challenge valid? parse_points()
+    V->>S: verify (identifier from session)
+    S->>DB: BEGIN IMMEDIATE transaction
+    S->>L: get_lockout_for_update(user)
+    L-->>S: not locked
+    S->>C: decrypt_points(credential)
+    C-->>S: enrolled image id + points (memory only)
+    S->>S: image match AND all 5 points within tolerance, in order
+    alt sequence matches
+        S->>L: reset_failed_attempts()
+        S->>DB: LoginAttempt success
+        S-->>V: success
+        V->>V: login() – rotate session key
+        V-->>B: 200 {redirect: /dashboard/}
+    else does not match
+        S->>L: register_failed_attempt()
+        S->>DB: LoginAttempt failure (safe reason, no coordinates)
+        S-->>V: failure
+        V-->>B: 401 generic message
+    end
+    S->>DB: COMMIT

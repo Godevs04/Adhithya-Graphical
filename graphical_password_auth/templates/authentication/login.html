@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock title %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card">
+      <div class="text-center mb-4">
+        <span class="brand-mark brand-mark-lg mb-3"><i class="bi bi-fingerprint"></i></span>
+        <h1 class="h2 fw-bold">Graphical sign in</h1>
+        <p class="text-secondary mb-0">Step 1 of 2 – tell us who you are. Your image appears next.</p>
+      </div>
+      <div class="gp-card gp-card-body p-4 p-md-5">
+        <form method="post" novalidate id="identifier-form">
+          {% csrf_token %}
+          <label class="form-label" for="{{ form.identifier.id_for_label }}">{{ form.identifier.label }}</label>
+          <div class="input-icon mb-1"><i class="bi bi-person"></i>{{ form.identifier }}</div>
+          {{ form.identifier.errors }}
+          <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Continue <i class="bi bi-arrow-right"></i></button>
+        </form>
+        <hr class="my-4">
+        <div class="d-flex justify-content-between small flex-wrap gap-2">
+          <a href="{% url 'accounts:recovery' %}"><i class="bi bi-life-preserver me-1"></i>Forgot your points?</a>
+          <a href="{% url 'accounts:register' %}">Create an account</a>
+        </div>
+      </div>
+      <p class="text-center small text-secondary mt-4"><i class="bi bi-person-gear me-1"></i>Administrator? <a href="{% url 'dashboard:admin_login' %}">Use the administrator sign in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock content %}

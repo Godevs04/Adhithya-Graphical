@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock title %}
+{% block content %}
+<header class="page-header"><div class="container-xl"><div class="small-caps text-info mb-1">Account</div><h1>My Profile</h1>
+</div></header>
+<div class="container-xl">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="gp-card gp-card-body text-center">
+        <span class="avatar avatar-lg mb-3">{{ user.initials }}</span>
+        <h2 class="h5 fw-bold mb-0">{{ user.display_name }}</h2>
+        <p class="text-secondary small mb-3">@{{ user.username }}</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap mb-3">
+          <span class="status-badge status-info">{{ user.get_role_display }}</span>
+          {% if user.email_verified %}<span class="status-badge status-success"><i class="bi bi-patch-check-fill"></i> E-mail verified</span>
+          {% else %}<span class="status-badge status-warning"><i class="bi bi-exclamation-circle"></i> E-mail not verified</span>{% endif %}
+        </div>
+        <dl class="row small text-start mb-0">
+          <dt class="col-5 text-secondary">Joined</dt><dd class="col-7">{{ user.date_joined|date:"d M Y" }}</dd>
+          <dt class="col-5 text-secondary">Last login</dt><dd class="col-7">{{ user.last_login|date:"d M Y, H:i"|default:"–" }}</dd>
+          <dt class="col-5 text-secondary">Status</dt><dd class="col-7">{% if user.is_active %}Active{% else %}Inactive{% endif %}</dd>
+        </dl>
+      </div>
+      <div class="gp-card mt-4 overflow-hidden">
+        {% if credential %}
+          <img src="{{ credential.authentication_image.image.url }}" alt="{{ credential.authentication_image.alt_text }}" class="w-100 ratio-3x2-cover">
+          <div class="gp-card-body">
+            <div class="small-caps text-secondary">Authentication image</div>
+            <div class="fw-semibold">{{ credential.authentication_image.title }}</div>
+            <div class="small text-secondary">Version {{ credential.credential_version }} · updated {{ credential.updated_at|date:"d M Y" }}</div>
+            <a href="{% url 'authentication:change_password' %}" class="btn btn-soft btn-sm mt-3"><i class="bi bi-key me-1"></i>Change graphical password</a>
+          </div>
+        {% else %}
+          <div class="empty-state"><i class="bi bi-image"></i>No graphical password enrolled.</div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="gp-card">
+        <div class="gp-card-header"><h2><i class="bi bi-pencil-square me-2 text-primary"></i>Edit profile</h2>
+        </div>
+        <div class="gp-card-body">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-12">{% include "partials/form_field.html" with field=form.full_name %}</div>
+              <div class="col-md-6">{% include "partials/form_field.html" with field=form.email %}</div>
+              <div class="col-md-6">{% include "partials/form_field.html" with field=form.mobile_number %}</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input class="form-control" value="{{ user.username }}" disabled>
+              <div class="form-text">Usernames cannot be changed.</div>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Save changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

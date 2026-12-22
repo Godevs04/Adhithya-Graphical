@@ -1,0 +1,11 @@
+{% if messages %}
+  <div class="toast-stack" role="status" aria-live="polite">
+    {% for message in messages %}
+      <div class="gp-toast tone-{{ message.tags|default:'info' }}" data-toast>
+        <i class="toast-icon bi {% if message.tags == 'success' %}bi-check-circle-fill{% elif message.tags == 'error' %}bi-x-octagon-fill{% elif message.tags == 'warning' %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+        <div class="toast-text">{{ message }}</div>
+        <button type="button" class="btn-close" data-toast-close aria-label="Dismiss notification"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

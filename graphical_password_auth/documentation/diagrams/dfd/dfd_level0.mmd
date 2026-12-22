@@ -1,0 +1,35 @@
+flowchart TB
+    U(["User"])
+    A(["Administrator"])
+    P1(("1.0<br/>Manage<br/>accounts"))
+    P2(("2.0<br/>Enroll graphical<br/>password"))
+    P3(("3.0<br/>Authenticate<br/>user"))
+    P4(("4.0<br/>Monitor<br/>security"))
+    P5(("5.0<br/>Administer<br/>system"))
+    D1[("D1 User")]
+    D2[("D2 AuthenticationImage")]
+    D3[("D3 GraphicalCredential")]
+    D4[("D4 LoginAttempt")]
+    D5[("D5 AccountLockout")]
+    D6[("D6 SecurityAuditLog")]
+    U -->|"registration / profile / recovery"| P1
+    P1 --> D1
+    P1 --> D6
+    U -->|"image + 5 points"| P2
+    D2 -->|"active images"| P2
+    P2 -->|"encrypted points"| D3
+    U -->|"identifier + clicks"| P3
+    D1 --> P3
+    D3 -->|"encrypted points"| P3
+    P3 <-->|"failure counter / lock"| D5
+    P3 -->|"attempt record"| D4
+    P3 -->|"session / result"| U
+    D4 --> P4
+    D6 --> P4
+    P4 -->|"history, evaluation"| U
+    P4 -->|"statistics, charts"| A
+    A -->|"images, user status, unlock"| P5
+    P5 --> D2
+    P5 --> D1
+    P5 --> D5
+    P5 --> D6

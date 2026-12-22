@@ -1,0 +1,119 @@
+classDiagram
+    direction LR
+    class User {
+        +int id
+        +str username
+        +str email
+        +str full_name
+        +str mobile_number
+        +Role role
+        +bool is_active
+        +bool is_staff
+        +bool email_verified
+        +datetime date_joined
+        +datetime last_login
+        +str password  «PBKDF2 hash of recovery password»
+        +is_administrator() bool
+        +display_name() str
+    }
+    class AuthenticationImage {
+        +int id
+        +str title
+        +str description
+        +str alt_text
+        +ImageField image
+        +int width
+        +int height
+        +Category category
+        +str attribution
+        +bool is_active
+        +datetime created_at
+        +datetime updated_at
+    }
+    class GraphicalCredential {
+        +int id
+        +bytes encrypted_coordinate_data  «Fernet token»
+        +int credential_version
+        +datetime created_at
+        +datetime updated_at
+    }
+    class LoginAttempt {
+        +int id
+        +str attempted_username
+        +datetime timestamp
+        +bool success
+        +EventType event_type
+        +bool lockout_status
+        +FailureReason safe_failure_reason
+        +int completion_time_ms
+        +user_friendly_result() str
+    }
+    class AccountLockout {
+        +int id
+        +int failed_attempt_count
+        +datetime locked_at
+        +datetime lockout_until
+        +bool is_locked
+        +int total_lockouts
+        +is_currently_locked() bool
+        +seconds_remaining() int
+    }
+    class SecurityAuditLog {
+        +int id
+        +EventType event_type
+        +str description
+        +datetime timestamp
+    }
+    class QuizQuestion {
+        +int id
+        +str question
+        +str option_a
+        +str option_b
+        +str option_c
+        +str option_d
+        +Option correct_option
+        +str explanation
+        +int display_order
+        +bool is_active
+    }
+    class QuizResult {
+        +int id
+        +int total_questions
+        +int correct_answers
+        +int score
+        +datetime completed_at
+    }
+    class AuthenticationService {
+        <<authentication/services.py>>
+        +normalized_distance(a, b, w, h) float
+        +sequences_match(submitted, enrolled, w, h) bool
+        +enroll_graphical_password(user, image_id, points, confirmation)
+        +attempt_graphical_login(identifier, image_id, points) LoginResult
+        +decoy_image_for(identifier) AuthenticationImage
+    }
+    class Encryption {
+        <<authentication/encryption.py>>
+        +encrypt_points(image_id, points) bytes
+        +decrypt_points(token) tuple
+    }
+    class SecurityService {
+        <<security/services.py>>
+        +get_lockout_for_update(user)
+        +register_failed_attempt(lockout) bool
+        +reset_failed_attempts(lockout)
+        +admin_unlock_account(user, admin)
+        +is_throttled(request) bool
+        +record_login_attempt(...)
+        +record_audit_event(...)
+    }
+    User "1" -- "0..1" GraphicalCredential : owns
+    AuthenticationImage "1" -- "0..*" GraphicalCredential : used by
+    User "1" -- "0..1" AccountLockout : has
+    User "0..1" -- "0..*" LoginAttempt : attempts
+    User "0..1" -- "0..*" SecurityAuditLog : actor / target
+    User "1" -- "0..*" QuizResult : scores
+    AuthenticationService ..> Encryption : uses
+    AuthenticationService ..> SecurityService : uses
+    AuthenticationService ..> GraphicalCredential : reads/writes
+    SecurityService ..> AccountLockout : updates
+    SecurityService ..> LoginAttempt : creates

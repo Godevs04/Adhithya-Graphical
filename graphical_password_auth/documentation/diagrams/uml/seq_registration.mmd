@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant B as Browser (Canvas)
+    participant V as Django views<br/>(accounts / authentication)
+    participant F as RegistrationForm
+    participant S as Auth services
+    participant C as Fernet encryption
+    participant DB as SQLite
+    participant M as E-mail backend
+    U->>B: Fill registration form
+    B->>V: POST /register/ (CSRF token)
+    V->>F: validate (unique username/e-mail, password rules)
+    F-->>V: valid
+    V->>DB: create User (recovery password hashed – PBKDF2)
+    V->>DB: SecurityAuditLog REGISTRATION
+    V->>M: send verification link (expiring token)
+    V-->>B: 302 → /graphical-enrollment/ (session: enrollment flow)
+    B->>V: GET gallery, choose image
+    V-->>B: canvas page (image URL only)
+    U->>B: click 5 points, then confirm 5 points
+    B->>V: POST /graphical-enrollment/save/ JSON {image_id, points, confirmation_points}
+    V->>S: parse_points + enroll_graphical_password()
+    S->>S: check image active, points not too close, confirmation matches
+    S->>C: encrypt_points(image_id, points)
+    C-->>S: Fernet token
+    S->>DB: save GraphicalCredential + audit ENROLLMENT
+    S-->>V: credential
+    V->>V: login() – new session
+    V-->>B: {success, redirect: /dashboard/}

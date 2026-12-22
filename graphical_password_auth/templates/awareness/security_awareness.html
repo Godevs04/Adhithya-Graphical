@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Security Awareness{% endblock title %}
+{% block content %}
+<header class="page-header">
+  <div class="container-xl">
+    <div class="small-caps text-info mb-1">Learn</div>
+    <h1>Security Awareness</h1>
+    <p class="mb-0 opacity-75">Understand how authentication works, how it is attacked, and what graphical passwords can and cannot protect against.</p>
+  </div>
+</header>
+<div class="container-xl">
+  <div class="row g-4 mb-5">
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-slate"><i class="bi bi-input-cursor-text"></i></div><h3>1. Text-based passwords</h3>
+    <p class="small text-secondary mb-0">The user types a secret string. Simple and universal, but people choose short, predictable passwords and reuse them on many sites. Servers should store only salted, slow hashes (Django uses PBKDF2).</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-blue"><i class="bi bi-image"></i></div><h3>2. Graphical passwords</h3>
+    <p class="small text-secondary mb-0">The secret is an action on images. In click-based (cued-recall) schemes such as PassPoints, the user clicks an ordered set of points on one picture; a tolerance accepts small differences.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-red"><i class="bi bi-book"></i></div><h3>3. Dictionary attacks</h3>
+    <p class="small text-secondary mb-0">Attackers try likely passwords first: common words, names and leaked passwords. Graphical passwords have no word list, but users favour eye-catching "hot-spots", which attackers can predict.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-amber"><i class="bi bi-hammer"></i></div><h3>4. Brute-force attempts</h3>
+    <p class="small text-secondary mb-0">Trying every possibility. Online brute force is slowed by lockout and throttling; offline brute force is prevented by keeping stored credentials encrypted or hashed.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-violet"><i class="bi bi-eye"></i></div><h3>5. Shoulder-surfing</h3>
+    <p class="small text-secondary mb-0">Watching someone sign in, directly or with a camera. Clicks on an image are easy to observe, so this login page shows no markers – but an observer can still see the cursor. Shield your screen.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-red"><i class="bi bi-lock"></i></div><h3>6. Account lockout</h3>
+    <p class="small text-secondary mb-0">After a set number of consecutive failures (here 5) the account is locked for a short time (here 5 minutes). This limits online guessing while keeping inconvenience small for real users.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-green"><i class="bi bi-safe2"></i></div><h3>7. Credential protection</h3>
+    <p class="small text-secondary mb-0">Text passwords are hashed. Click points must be compared within a tolerance, so this project encrypts them with Fernet and keeps the key outside the database. Coordinates are never logged.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="gp-card gp-card-body topic-card h-100"><div class="feature-icon tone-blue"><i class="bi bi-person-check"></i></div><h3>8. Usability</h3>
+    <p class="small text-secondary mb-0">Security that people cannot use gets bypassed. Pictures are often easier to recall, but sign-in can take longer and users may confuse points or order. Tolerance size trades usability against security.</p></div></div>
+  </div>
+
+  <div class="gp-card mb-5">
+    <div class="gp-card-header"><h2><i class="bi bi-table me-2 text-primary"></i>Text passwords vs. click-based graphical passwords</h2>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-gp compare-table" id="comparison-table">
+        <thead><tr><th>Aspect</th><th>Conventional text password</th><th>Image-based (click-point) password</th></tr></thead>
+        <tbody>
+          <tr><th>What the user remembers</th><td>A string of characters</td><td>An image plus an ordered sequence of points</td></tr>
+          <tr><th>Memorability</th><td>Strong passwords are hard to remember, leading to reuse and writing down</td><td>Pictures are generally easier to recall, but point order can be forgotten</td></tr>
+          <tr><th>Input method</th><td>Keyboard</td><td>Mouse, touch screen or keyboard cross-hair</td></tr>
+          <tr><th>Storage</th><td>One-way salted hash (exact match)</td><td>Encrypted coordinates (tolerance comparison needs the original values)</td></tr>
+          <tr><th>Dictionary attack</th><td>Highly effective against weak passwords</td><td>No word list, but "hot-spot" guessing is a similar risk</td></tr>
+          <tr><th>Shoulder-surfing</th><td>Typing can be observed; characters are masked</td><td>Clicks are easier to observe; markers hidden but cursor visible</td></tr>
+          <tr><th>Sign-in time</th><td>Usually a few seconds</td><td>Usually longer (see the Evaluation page for measured times)</td></tr>
+          <tr><th>Maturity</th><td>Universal, well-understood standards</td><td>Mostly research and niche deployments</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="gp-card gp-card-body h-100">
+        <h2 class="h5 fw-bold"><i class="bi bi-exclamation-triangle text-warning me-2"></i>Graphical passwords are not a silver bullet</h2>
+        <p class="text-secondary">Published research on click-based schemes reports that many users pick similar salient points, which lets attackers build effective guessing lists, and that observation of the click sequence can reveal the whole credential. Graphical passwords change the attack surface; they do not remove it.</p>
+        <p class="text-secondary mb-0">This system therefore combines graphical authentication with encryption, lockout, throttling, generic error messages and monitoring – and is presented as an educational implementation.</p>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="cta-band p-4 h-100 d-flex flex-column justify-content-center">
+        <h2 class="h4 fw-bold">Test your knowledge</h2>
+        <p class="opacity-75">Five quick questions with instant feedback. The quiz never touches your real credentials.</p>
+        <a href="{% url 'awareness:quiz' %}" class="btn btn-light fw-bold align-self-start">Start the quiz <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

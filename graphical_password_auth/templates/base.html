@@ -1,0 +1,29 @@
+{% load static ui_extras %}<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GraphiPass – a graphical password authentication system using secure click-point verification.">
+    <meta name="theme-color" content="#0b1222">
+    <title>{% block title %}{{ SITE_NAME }}{% endblock title %} · {{ SITE_NAME }}</title>
+    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+    <link rel="preload" href="{% static 'vendor/inter/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="{% static 'js/js-ready.js' %}"></script>
+    {% block extra_head %}{% endblock extra_head %}
+  </head>
+  <body class="{% block body_class %}{% endblock body_class %}">
+    <a class="visually-hidden-focusable position-absolute p-2 bg-white" href="#main">Skip to content</a>
+    {% block navbar %}{% include "partials/navbar.html" %}{% endblock navbar %}
+    {% include "partials/messages.html" %}
+    <main id="main">{% block content %}{% endblock content %}</main>
+    {% block footer %}{% include "partials/footer.html" %}{% endblock footer %}
+    {% include "partials/confirm_modal.html" %}
+    <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/graphical-canvas.js' %}"></script>
+    <script src="{% static 'js/app.js' %}"></script>
+    {% block extra_js %}{% endblock extra_js %}
+  </body>
+</html>

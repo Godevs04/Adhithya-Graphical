@@ -1,0 +1,52 @@
+flowchart LR
+    V(["👤 Visitor"])
+    U(["👤 Registered user"])
+    A(["🛡️ Administrator"])
+    M(["✉️ E-mail service"])
+    subgraph SYS["GraphiPass – Graphical Password Authentication System"]
+        UC1(["View landing / about / awareness"])
+        UC2(["Take security quiz"])
+        UC3(["Register account"])
+        UC4(["Enroll graphical password"])
+        UC5(["Log in with graphical password"])
+        UC6(["Verify e-mail"])
+        UC7(["Recover account"])
+        UC8(["View dashboard"])
+        UC9(["View security history"])
+        UC10(["View evaluation"])
+        UC11(["Update profile"])
+        UC12(["Change graphical password"])
+        UC13(["Log out"])
+        UC14(["Admin login"])
+        UC15(["View admin dashboard & analytics"])
+        UC16(["Manage users (activate / deactivate)"])
+        UC17(["Manage authentication images"])
+        UC18(["Review login activity & failed attempts"])
+        UC19(["Unlock locked account"])
+        UC20(["Review audit logs"])
+    end
+    V --- UC1
+    V --- UC2
+    V --- UC3
+    U --- UC5
+    U --- UC2
+    U --- UC6
+    U --- UC7
+    U --- UC8
+    U --- UC9
+    U --- UC10
+    U --- UC11
+    U --- UC12
+    U --- UC13
+    A --- UC14
+    A --- UC15
+    A --- UC16
+    A --- UC17
+    A --- UC18
+    A --- UC19
+    A --- UC20
+    UC3 -. "«include»" .-> UC4
+    UC7 -. "«include»" .-> UC4
+    UC12 -. "«include»" .-> UC4
+    UC3 --- M
+    UC7 --- M

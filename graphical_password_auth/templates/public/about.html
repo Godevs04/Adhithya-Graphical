@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}About the Project{% endblock title %}
+{% block content %}
+<header class="page-header">
+  <div class="container-xl">
+    <div class="small-caps text-info mb-2">About the project</div>
+    <h1>Graphical Password Authentication System</h1>
+    <p class="lead mb-0 opacity-75">with Secure Click-Point Verification and Login Activity Monitoring</p>
+  </div>
+</header>
+<div class="container-xl">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="gp-card gp-card-body mb-4">
+        <h2 class="h4 fw-bold">Problem statement</h2>
+        <p class="text-secondary">Text passwords are the most common way to authenticate, yet users often choose weak passwords, reuse them across sites, or forget complex ones. Attackers exploit this with dictionary and brute-force guessing.</p>
+        <h2 class="h4 fw-bold mt-4">Proposed system</h2>
+        <p class="text-secondary">This web application replaces the typed password of ordinary users with an ordered sequence of {{ GP_CLICK_POINTS }} click points on a chosen image. The server stores the sequence encrypted, compares each login attempt within a configurable tolerance, temporarily locks accounts after repeated failures and records every authentication event for monitoring and evaluation.</p>
+        <h2 class="h4 fw-bold mt-4">Objectives</h2>
+        <ol class="text-secondary mb-0">
+          <li>Implement image-based click-point enrollment and ordered verification.</li>
+          <li>Support configurable click tolerance based on the image diagonal.</li>
+          <li>Protect stored graphical credentials with Fernet encryption.</li>
+          <li>Prevent repeated guessing with temporary account lockout and throttling.</li>
+          <li>Monitor successful and failed attempts and present analytics to administrators.</li>
+          <li>Educate users about authentication threats and the limits of graphical passwords.</li>
+        </ol>
+      </div>
+      <div class="gp-card gp-card-body">
+        <h2 class="h4 fw-bold mb-3">How verification works</h2>
+        <ol class="text-secondary">
+          <li>The browser converts each click into normalised coordinates between 0 and 1, relative to the visible picture.</li>
+          <li>The server checks that exactly {{ GP_CLICK_POINTS }} points were sent for the correct image.</li>
+          <li>The stored sequence is decrypted in memory only for the comparison.</li>
+          <li>Each submitted point is compared with the enrolled point at the same position. The distance, measured in real image proportions, must be at most {{ policy.TOLERANCE_PERCENT|floatformat:0 }}% of the image diagonal.</li>
+          <li>All points are always checked and a single generic message is returned, so the response never reveals which point was wrong.</li>
+          <li>Success creates a Django session; failure increases the consecutive-failure counter ({{ policy.MAX_FAILED_ATTEMPTS }} failures → {{ policy.LOCKOUT_MINUTES }}-minute lock).</li>
+        </ol>
+        <p class="small text-secondary mb-0"><i class="bi bi-info-circle me-1"></i>This is an educational implementation intended for academic demonstration. It is not a certified production authentication solution.</p>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="gp-card gp-card-body mb-4">
+        <h2 class="h6 small-caps text-secondary">Technology stack</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="py-2 border-bottom"><i class="bi bi-filetype-py text-primary me-2"></i>Python &amp; Django 5</li>
+          <li class="py-2 border-bottom"><i class="bi bi-database text-primary me-2"></i>SQLite database</li>
+          <li class="py-2 border-bottom"><i class="bi bi-bootstrap text-primary me-2"></i>Bootstrap 5 &amp; Bootstrap Icons</li>
+          <li class="py-2 border-bottom"><i class="bi bi-brush text-primary me-2"></i>HTML5 Canvas &amp; JavaScript ES6</li>
+          <li class="py-2 border-bottom"><i class="bi bi-bar-chart text-primary me-2"></i>Chart.js analytics</li>
+          <li class="py-2 border-bottom"><i class="bi bi-image text-primary me-2"></i>Pillow image validation</li>
+          <li class="py-2"><i class="bi bi-key text-primary me-2"></i>cryptography – Fernet</li>
+        </ul>
+      </div>
+      <div class="gp-card gp-card-body">
+        <h2 class="h6 small-caps text-secondary">Current policy</h2>
+        <dl class="row small mb-0">
+          <dt class="col-7 fw-semibold">Click points</dt><dd class="col-5 text-end">{{ policy.CLICK_POINTS }}</dd>
+          <dt class="col-7 fw-semibold">Tolerance</dt><dd class="col-5 text-end">{{ policy.TOLERANCE_PERCENT|floatformat:1 }}% of diagonal</dd>
+          <dt class="col-7 fw-semibold">Lockout after</dt><dd class="col-5 text-end">{{ policy.MAX_FAILED_ATTEMPTS }} failures</dd>
+          <dt class="col-7 fw-semibold">Lockout duration</dt><dd class="col-5 text-end">{{ policy.LOCKOUT_MINUTES }} min</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

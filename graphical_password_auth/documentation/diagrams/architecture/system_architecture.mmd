@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph Client["Client tier – Web browser"]
+        UI["HTML5 templates + Bootstrap 5"]
+        CV["graphical-canvas.js<br/>(Canvas API, normalised clicks)"]
+        CH["Chart.js dashboards"]
+    end
+    subgraph Server["Application tier – Django 5 (MVT)"]
+        MW["Middleware<br/>Security · Session · CSRF · Auth · Clickjacking"]
+        URL["URL router (config/urls.py)"]
+        subgraph Apps["Django apps (views → services)"]
+            CORE["core<br/>landing, about, decorators"]
+            ACC["accounts<br/>registration, profile, recovery"]
+            GAL["gallery<br/>image model + upload validation"]
+            AUTH["authentication<br/>enrollment, login, verification"]
+            SEC["security<br/>lockout, throttling, logs, analytics"]
+            DASH["dashboard<br/>user + admin dashboards"]
+            AWR["awareness<br/>topics + quiz"]
+        end
+        ENC["encryption.py<br/>Fernet (cryptography)"]
+        CACHE[("LocMemCache<br/>throttle counters")]
+    end
+    subgraph Data["Data tier"]
+        DB[("SQLite<br/>db.sqlite3")]
+        MEDIA[("media/<br/>authentication_images")]
+        ENV[/".env<br/>SECRET_KEY · Fernet key"/]
+    end
+    UI -->|HTTPS requests, forms| MW
+    CV -->|POST JSON + CSRF token| MW
+    MW --> URL --> Apps
+    AUTH --> ENC
+    ENC -.->|key| ENV
+    SEC --> CACHE
+    Apps -->|Django ORM| DB
+    GAL -->|Pillow| MEDIA
+    DASH --> CH

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Evaluation{% endblock title %}
+{% block content %}
+<header class="page-header"><div class="container-xl"><div class="small-caps text-info mb-1">Security evaluation</div><h1>My Authentication Evaluation</h1>
+<p class="mb-0 opacity-75">How your graphical password performs, measured from real attempts on your account.</p></div></header>
+<div class="container-xl">{% include "security/_evaluation_body.html" %}</div>
+{% endblock content %}
+{% block extra_js %}<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script src="{% static 'js/charts.js' %}"></script>{% endblock extra_js %}

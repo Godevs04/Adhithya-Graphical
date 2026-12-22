@@ -1,0 +1,29 @@
+flowchart TD
+    S([Start]) --> A{"Valid enrollment flow?<br/>registration / recovery / change"}
+    A -- No --> X1["Redirect to login<br/>or change-password page"] --> E([End])
+    A -- Yes --> B["Show gallery of active images<br/>(filter by category)"]
+    B --> C["User selects an image"]
+    C --> D["Canvas displays image<br/>(aspect ratio preserved)"]
+    D --> F["User clicks a point"]
+    F --> G{"Inside image?"}
+    G -- No --> F
+    G -- Yes --> H["Store normalised (x, y),<br/>draw numbered marker + tolerance circle"]
+    H --> I{"Undo / Reset?"}
+    I -- Undo --> J["Remove last point"] --> F
+    I -- Reset --> K["Clear all points"] --> F
+    I -- No --> L{"5 points selected?"}
+    L -- No --> F
+    L -- Yes --> M["Continue: confirm phase<br/>(markers hidden)"]
+    M --> N["User clicks the 5 points again"]
+    N --> O["POST image_id, points, confirmation_points"]
+    O --> P{"Server checks:<br/>5 points, range 0–1, image active,<br/>points not too close, confirmation matches"}
+    P -- Fail --> Q["Show error, restart step 1"] --> F
+    P -- Pass --> R["Encrypt with Fernet,<br/>save / replace credential, version++"]
+    R --> T["Write audit log"]
+    T --> U{"Purpose"}
+    U -- registration --> V1["Log in → dashboard"]
+    U -- change --> V2["Stay signed in → dashboard"]
+    U -- recovery --> V3["Clear lockout → sign-in page"]
+    V1 --> E
+    V2 --> E
+    V3 --> E

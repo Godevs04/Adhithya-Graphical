@@ -1,0 +1,21 @@
+# Code-quality settings (optional development tools: pip install ruff djlint).
+#   ruff check .            – Python linting
+#   djlint templates --lint – Django template linting
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["*/migrations/*", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "C4"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["accounts", "authentication", "awareness", "config", "core", "dashboard", "gallery", "security"]
+
+[tool.djlint]
+profile = "django"
+max_line_length = 200
+# H006: <img> width/height come from the database for uploaded images, not fixed values.
+# H030/H031: meta description/keywords are set once in base.html.
+ignore = "H006,H030,H031"

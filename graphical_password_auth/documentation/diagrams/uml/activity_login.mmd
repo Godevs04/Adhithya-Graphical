@@ -1,0 +1,25 @@
+flowchart TD
+    S([Start]) --> A["Enter username or e-mail"]
+    A --> B{"Active user with credential?"}
+    B -- Yes --> C["Show user's image"]
+    B -- No --> D["Show deterministic decoy image"]
+    C --> F["User clicks 5 points (no markers shown)"]
+    D --> F
+    F --> G["Submit image id + points + duration"]
+    G --> H{"Throttled?"}
+    H -- Yes --> H1["429 Too many attempts"] --> E([End])
+    H -- No --> I{"Login challenge valid?"}
+    I -- No --> I1["400 Session expired → start again"] --> E
+    I -- Yes --> J{"Account exists?"}
+    J -- No --> J1["Log UNKNOWN_ACCOUNT,<br/>generic failure"] --> E
+    J -- Yes --> K{"Currently locked?"}
+    K -- Yes --> K1["Log blocked attempt,<br/>423 locked message"] --> E
+    K -- No --> L{"Active + credential?"}
+    L -- No --> L1["Generic failure"] --> E
+    L -- Yes --> M["Decrypt enrolled sequence"]
+    M --> N{"Same image AND every point<br/>within tolerance, same order?"}
+    N -- Yes --> O["Reset counter, log success,<br/>create session"] --> P["Redirect to dashboard"] --> E
+    N -- No --> Q["Counter + 1, log failure"]
+    Q --> R{"Counter ≥ 5?"}
+    R -- Yes --> R1["Lock 5 minutes, audit,<br/>423 locked message"] --> E
+    R -- No --> R2["401 generic failure,<br/>user may retry"] --> F

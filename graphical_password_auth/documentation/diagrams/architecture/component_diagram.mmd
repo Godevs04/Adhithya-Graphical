@@ -1,0 +1,55 @@
+flowchart LR
+    subgraph Browser
+        T["Templates (Bootstrap UI)"]
+        GC["GraphicalCanvas component"]
+        EJ["enroll.js"]
+        LJ["login.js"]
+        QJ["quiz.js"]
+        CJ["charts.js"]
+    end
+    subgraph Django["Django project (config)"]
+        subgraph accounts
+            A1["views: register, profile, recovery"]
+            A2["services + tokens"]
+            A3["User model"]
+        end
+        subgraph authentication
+            B1["views: login_start, graphical_login,<br/>graphical_verify, enroll, enroll_save, change_password"]
+            B2["services: sequences_match, enroll, attempt_graphical_login"]
+            B3["encryption.py · validators.py · flow.py"]
+            B4["GraphicalCredential model"]
+        end
+        subgraph gallery
+            G1["AuthenticationImage model"]
+            G2["validators (Pillow)"]
+        end
+        subgraph security
+            S1["services: lockout, throttling, logging"]
+            S2["analytics"]
+            S3["LoginAttempt · AccountLockout · SecurityAuditLog"]
+        end
+        subgraph dashboard
+            D1["user + admin views"]
+        end
+        subgraph awareness
+            W1["awareness + quiz views"]
+            W2["QuizQuestion · QuizResult"]
+        end
+    end
+    EJ --> GC
+    LJ --> GC
+    EJ -->|"/graphical-enrollment/save/"| B1
+    LJ -->|"/graphical-verify/"| B1
+    QJ -->|"/quiz/submit/"| W1
+    T --> A1
+    T --> D1
+    CJ -.->|json_script data| D1
+    B1 --> B2 --> B3
+    B2 --> S1
+    B2 --> G1
+    A1 --> A2
+    A2 --> S1
+    D1 --> S2
+    D1 --> S1
+    S2 --> S3
+    G1 --> G2

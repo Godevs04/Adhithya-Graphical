@@ -1,0 +1,55 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% block title %}Settings{% endblock title %}
+{% block admin_eyebrow %}System{% endblock admin_eyebrow %}
+{% block admin_title %}Security Settings{% endblock admin_title %}
+{% block admin_content %}
+  <div class="alert alert-info d-flex align-items-start gap-2 mb-4">
+    <i class="bi bi-info-circle fs-5"></i>
+    <span>These values are read from environment variables (<span class="code-chip">.env</span>) when the server starts. Change them there and restart the server – this keeps security configuration out of the database.</span>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="gp-card h-100">
+        <div class="gp-card-header"><h2><span class="card-icon tone-blue"><i class="bi bi-fingerprint"></i></span>Graphical password policy</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-gp">
+            <thead>
+              <tr><th>Setting</th><th>Value</th><th>Variable</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="fw-semibold">Click points per password</td><td>{{ policy.CLICK_POINTS }}</td><td><span class="code-chip">GP_CLICK_POINTS</span></td></tr>
+              <tr><td class="fw-semibold">Tolerance radius</td><td>{{ policy.TOLERANCE_PERCENT }}% of diagonal</td><td><span class="code-chip">GP_TOLERANCE_PERCENT</span></td></tr>
+              <tr><td class="fw-semibold">Max consecutive failures</td><td>{{ policy.MAX_FAILED_ATTEMPTS }}</td><td><span class="code-chip">GP_MAX_FAILED_ATTEMPTS</span></td></tr>
+              <tr><td class="fw-semibold">Lockout duration</td><td>{{ policy.LOCKOUT_MINUTES }} min</td><td><span class="code-chip">GP_LOCKOUT_MINUTES</span></td></tr>
+              <tr><td class="fw-semibold">Throttle</td><td>{{ policy.THROTTLE_MAX_REQUESTS }} req / {{ policy.THROTTLE_WINDOW_SECONDS }} s</td><td><span class="code-chip">GP_THROTTLE_*</span></td></tr>
+              <tr><td class="fw-semibold">Login challenge lifetime</td><td>{{ policy.LOGIN_CHALLENGE_SECONDS }} s</td><td><span class="code-chip">GP_LOGIN_CHALLENGE_SECONDS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="gp-card h-100">
+        <div class="gp-card-header"><h2><span class="card-icon tone-violet"><i class="bi bi-gear"></i></span>Platform</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-gp">
+            <thead>
+              <tr><th>Setting</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="fw-semibold">Encryption key configured</td><td>{% if key_configured %}<span class="status-badge status-success">Yes</span>{% else %}<span class="status-badge status-danger">No</span>{% endif %}</td></tr>
+              <tr><td class="fw-semibold">Stored graphical credentials</td><td>{{ credential_count }}</td></tr>
+              <tr><td class="fw-semibold">Session lifetime</td><td>{{ session_minutes }} min (ends when browser closes)</td></tr>
+              <tr><td class="fw-semibold">Recovery link lifetime</td><td>{{ recovery_minutes }} min</td></tr>
+              <tr><td class="fw-semibold">E-mail backend</td><td class="wrap">{{ email_backend }}</td></tr>
+              <tr><td class="fw-semibold">Image upload</td><td class="wrap">{{ image_rules.formats }} · ≤ {{ image_rules.max_mb }} MB · ≥ {{ image_rules.min_size }}</td></tr>
+              <tr><td class="fw-semibold">Debug mode</td><td>{% if debug %}<span class="status-badge status-warning">On (development)</span>{% else %}<span class="status-badge status-success">Off</span>{% endif %}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock admin_content %}

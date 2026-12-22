@@ -1,0 +1,685 @@
+{
+  "summary": {
+    "run_at": "2026-12-22 14:36:54",
+    "python": "3.13.12",
+    "django": "5.2.20",
+    "platform": "Darwin 25.3.0",
+    "total": 67,
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 32.84
+  },
+  "results": [
+    {
+      "id": "TC-ANA-01",
+      "module": "security",
+      "test": "security.tests.AnalyticsTests.test_dashboard_statistics_use_real_data",
+      "description": "Create 2 users, 3 successes, 1 failure, 1 lock",
+      "expected": "Admin overview and evaluation reflect exactly these numbers",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.321
+    },
+    {
+      "id": "TC-AUTH-01",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_successful_login",
+      "description": "Correct image and exact points",
+      "expected": "HTTP 200, session created, success logged",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.162
+    },
+    {
+      "id": "TC-AUTH-02",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_login_with_email_identifier",
+      "description": "Sign in using the e-mail address (upper case) instead of username",
+      "expected": "Login succeeds",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.163
+    },
+    {
+      "id": "TC-AUTH-03",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_incorrect_click_sequence",
+      "description": "Completely different points",
+      "expected": "HTTP 401, generic message, failure logged without coordinates",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.163
+    },
+    {
+      "id": "TC-AUTH-04",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_incorrect_image",
+      "description": "Correct points submitted for a different image id",
+      "expected": "HTTP 401, IMAGE_MISMATCH recorded",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.172
+    },
+    {
+      "id": "TC-AUTH-05",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_wrong_point_order",
+      "description": "Correct points in reverse order",
+      "expected": "HTTP 401 (order matters)",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.16
+    },
+    {
+      "id": "TC-AUTH-06",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_clicks_within_tolerance",
+      "description": "Every point shifted 40 px (4% of diagonal, inside 5%)",
+      "expected": "Login succeeds",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.161
+    },
+    {
+      "id": "TC-AUTH-07",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_clicks_outside_tolerance",
+      "description": "One point shifted 60 px (6% of diagonal, outside 5%)",
+      "expected": "Login fails",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.161
+    },
+    {
+      "id": "TC-AUTH-08",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_incomplete_click_sequence",
+      "description": "Only 3 of 5 points submitted",
+      "expected": "Rejected (INVALID_REQUEST), counts as a failed attempt",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.162
+    },
+    {
+      "id": "TC-AUTH-09",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_missing_credentials",
+      "description": "Verification request with no points / no image",
+      "expected": "Rejected, no session created",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.163
+    },
+    {
+      "id": "TC-AUTH-10",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_invalid_session",
+      "description": "Verify without first entering a username (no login challenge)",
+      "expected": "HTTP 400 'session expired'",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.161
+    },
+    {
+      "id": "TC-AUTH-11",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_unknown_user_gets_decoy_image_and_generic_error",
+      "description": "Sign in as a non-existent user",
+      "expected": "Same image page shown (decoy), generic failure message",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.16
+    },
+    {
+      "id": "TC-AUTH-12",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_login_page_does_not_expose_credential",
+      "description": "Inspect the graphical login page source",
+      "expected": "No stored coordinates or encrypted data present",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.161
+    },
+    {
+      "id": "TC-AUTH-13",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_inactive_user_cannot_login",
+      "description": "Deactivated user submits correct points",
+      "expected": "Login refused",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.16
+    },
+    {
+      "id": "TC-AUTH-14",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_logout_requires_post_and_flushes_session",
+      "description": "Logout via GET and then via POST",
+      "expected": "GET refused (405); POST ends the session",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.16
+    },
+    {
+      "id": "TC-AUTH-15",
+      "module": "authentication",
+      "test": "authentication.tests.GraphicalLoginTests.test_csrf_protection_on_verify",
+      "description": "Verification request without a CSRF token",
+      "expected": "Rejected with HTTP 403",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.158
+    },
+    {
+      "id": "TC-AUTHZ-01",
+      "module": "security",
+      "test": "security.tests.AuthorizationTests.test_normal_users_cannot_access_admin_routes",
+      "description": "Ordinary user opens every admin URL",
+      "expected": "HTTP 403 Forbidden for all",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.346
+    },
+    {
+      "id": "TC-AUTHZ-02",
+      "module": "security",
+      "test": "security.tests.AuthorizationTests.test_unauthenticated_users_cannot_access_dashboards",
+      "description": "Anonymous visitor opens user and admin pages",
+      "expected": "Redirected to the relevant login page",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.315
+    },
+    {
+      "id": "TC-AUTHZ-03",
+      "module": "security",
+      "test": "security.tests.AuthorizationTests.test_users_cannot_view_other_users_history",
+      "description": "Bob views his history while Alice has attempts",
+      "expected": "Only Bob's records are shown",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.466
+    },
+    {
+      "id": "TC-AUTHZ-04",
+      "module": "security",
+      "test": "security.tests.AuthorizationTests.test_only_admins_manage_images",
+      "description": "Ordinary user posts an image upload and delete; admin uploads one",
+      "expected": "User gets 403; admin upload saved",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.32
+    },
+    {
+      "id": "TC-AUTHZ-05",
+      "module": "security",
+      "test": "security.tests.AuthorizationTests.test_admin_can_deactivate_user",
+      "description": "Admin deactivates a user, and tries to deactivate himself",
+      "expected": "User inactive + audit log; self-change refused",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.32
+    },
+    {
+      "id": "TC-AUTHZ-06",
+      "module": "security",
+      "test": "security.tests.AuthorizationTests.test_admin_login_and_rejection_of_normal_user",
+      "description": "Admin login with valid admin, wrong password, and a normal user's password",
+      "expected": "Only the admin is signed in",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.803
+    },
+    {
+      "id": "TC-ENR-01",
+      "module": "authentication",
+      "test": "authentication.tests.EnrollmentTests.test_successful_enrollment",
+      "description": "Enroll 5 valid points with matching confirmation",
+      "expected": "Credential saved encrypted, user signed in",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.16
+    },
+    {
+      "id": "TC-ENR-02",
+      "module": "authentication",
+      "test": "authentication.tests.EnrollmentTests.test_incorrect_point_count",
+      "description": "Enroll with 4 points and with 6 points",
+      "expected": "Rejected (HTTP 400), nothing stored",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.161
+    },
+    {
+      "id": "TC-ENR-03",
+      "module": "authentication",
+      "test": "authentication.tests.EnrollmentTests.test_invalid_image_reference",
+      "description": "Enroll with a non-existent and an inactive image id",
+      "expected": "Rejected with 'image not available'",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.161
+    },
+    {
+      "id": "TC-ENR-04",
+      "module": "authentication",
+      "test": "authentication.tests.EncryptionTests.test_credential_encryption",
+      "description": "Encrypt a point sequence",
+      "expected": "Stored bytes contain no readable coordinates",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "id": "TC-ENR-05",
+      "module": "authentication",
+      "test": "authentication.tests.EncryptionTests.test_credential_decryption",
+      "description": "Decrypt an encrypted sequence",
+      "expected": "Original image id and points returned in order",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "id": "TC-ENR-06",
+      "module": "authentication",
+      "test": "authentication.tests.EnrollmentTests.test_reenrollment",
+      "description": "Re-enroll an existing user via the change-password flow",
+      "expected": "Old credential replaced, version incremented",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.339
+    },
+    {
+      "id": "TC-ENR-07",
+      "module": "authentication",
+      "test": "authentication.tests.EncryptionTests.test_decryption_with_wrong_key_fails_safely",
+      "description": "Decrypt with a different key or tampered data",
+      "expected": "CredentialDecryptionError raised (no crash, no data leak)",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "id": "TC-ENR-08",
+      "module": "authentication",
+      "test": "authentication.tests.EnrollmentTests.test_confirmation_mismatch_and_close_points",
+      "description": "Confirmation differs, or two points almost overlap",
+      "expected": "Both enrollments rejected",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.158
+    },
+    {
+      "id": "TC-ENR-09",
+      "module": "authentication",
+      "test": "authentication.tests.EnrollmentTests.test_change_requires_recovery_password",
+      "description": "Change graphical password with a wrong recovery password",
+      "expected": "Refused; no enrollment session; audit logged",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.324
+    },
+    {
+      "id": "TC-ENR-10",
+      "module": "authentication",
+      "test": "authentication.tests.EnrollmentTests.test_enrollment_without_session_is_refused",
+      "description": "POST to enrollment save without an enrollment flow",
+      "expected": "HTTP 403",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.158
+    },
+    {
+      "id": "TC-IMG-01",
+      "module": "gallery",
+      "test": "gallery.tests.ImageValidationTests.test_valid_image_accepted",
+      "description": "Validate an 800\u00d7600 JPEG",
+      "expected": "Accepted; width/height stored automatically",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.001
+    },
+    {
+      "id": "TC-IMG-02",
+      "module": "gallery",
+      "test": "gallery.tests.ImageValidationTests.test_too_small_image_rejected",
+      "description": "Validate a 200\u00d7150 image",
+      "expected": "Rejected as too small",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "id": "TC-IMG-03",
+      "module": "gallery",
+      "test": "gallery.tests.ImageValidationTests.test_wrong_format_rejected",
+      "description": "Validate a GIF and a fake .jpg text file",
+      "expected": "Both rejected",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.031
+    },
+    {
+      "id": "TC-IMG-04",
+      "module": "gallery",
+      "test": "gallery.tests.ImageValidationTests.test_file_size_limit",
+      "description": "Validate a file larger than the 5 MB limit",
+      "expected": "Rejected with a size error",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.001
+    },
+    {
+      "id": "TC-IMG-05",
+      "module": "gallery",
+      "test": "gallery.tests.ImageValidationTests.test_only_active_images_in_gallery",
+      "description": "Open the enrollment gallery with one active and one inactive image",
+      "expected": "Only the active image is listed",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.159
+    },
+    {
+      "id": "TC-LOCK-01",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_failed_attempt_counting",
+      "description": "Three wrong attempts",
+      "expected": "Consecutive failure counter = 3, account not locked",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.16
+    },
+    {
+      "id": "TC-LOCK-02",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_lockout_after_five_failures",
+      "description": "Five consecutive wrong attempts",
+      "expected": "5th response HTTP 423 locked; lock lasts 5 minutes; audit + event logged",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.166
+    },
+    {
+      "id": "TC-LOCK-03",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_authentication_blocked_during_lockout",
+      "description": "Correct points submitted while locked",
+      "expected": "Rejected (HTTP 423), no session",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.165
+    },
+    {
+      "id": "TC-LOCK-04",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_authentication_permitted_after_expiry",
+      "description": "Correct points after the 5-minute lock has expired",
+      "expected": "Login succeeds and lock is cleared",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.172
+    },
+    {
+      "id": "TC-LOCK-05",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_success_resets_consecutive_failures",
+      "description": "Four failures, one success, four more failures",
+      "expected": "Counter reset by success; account never locked",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.176
+    },
+    {
+      "id": "TC-LOCK-06",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_administrator_unlock",
+      "description": "Administrator unlocks a locked account",
+      "expected": "Lock removed, counter reset, audit entry written, user can log in",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.327
+    },
+    {
+      "id": "TC-LOCK-07",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_lockout_stored_in_database_not_session",
+      "description": "Lock the account, then retry from a brand-new browser session",
+      "expected": "Still locked",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.182
+    },
+    {
+      "id": "TC-LOCK-08",
+      "module": "security",
+      "test": "security.tests.LockoutTests.test_request_throttling",
+      "description": "More verification requests than the throttle allows from one IP",
+      "expected": "HTTP 429 'too many attempts'",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.162
+    },
+    {
+      "id": "TC-LOCK-09",
+      "module": "security",
+      "test": "security.tests.ConcurrentLockoutTests.test_concurrent_failures_cannot_bypass_lockout",
+      "description": "8 simultaneous wrong attempts from parallel threads",
+      "expected": "All recorded; exactly one lock; 3 blocked as locked",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.325
+    },
+    {
+      "id": "TC-PRO-01",
+      "module": "accounts",
+      "test": "accounts.tests.ProfileAndEmailTests.test_profile_update",
+      "description": "User updates name and e-mail on the profile page",
+      "expected": "Saved; e-mail marked unverified; audit logged",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.166
+    },
+    {
+      "id": "TC-PRO-02",
+      "module": "accounts",
+      "test": "accounts.tests.ProfileAndEmailTests.test_email_verification_link",
+      "description": "Open the e-mailed verification link",
+      "expected": "E-mail marked verified; link cannot be reused",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.195
+    },
+    {
+      "id": "TC-QUIZ-01",
+      "module": "awareness",
+      "test": "awareness.tests.QuizTests.test_awareness_page_and_seeded_questions",
+      "description": "Open awareness page and quiz",
+      "expected": "Both load; five active questions exist (data migration)",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.002
+    },
+    {
+      "id": "TC-QUIZ-02",
+      "module": "awareness",
+      "test": "awareness.tests.QuizTests.test_quiz_scored_on_server_and_saved",
+      "description": "Signed-in user submits all-correct answers",
+      "expected": "Score 100% computed by server, QuizResult saved",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.163
+    },
+    {
+      "id": "TC-QUIZ-03",
+      "module": "awareness",
+      "test": "awareness.tests.QuizTests.test_anonymous_quiz_not_saved",
+      "description": "Anonymous visitor submits one wrong answer set",
+      "expected": "Score returned (0%), nothing saved",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.001
+    },
+    {
+      "id": "TC-REC-01",
+      "module": "accounts",
+      "test": "accounts.tests.RecoveryTests.test_recovery_does_not_reveal_accounts",
+      "description": "Request recovery for unknown and known e-mails",
+      "expected": "Same redirect page; e-mail sent only for real account",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.16
+    },
+    {
+      "id": "TC-REC-02",
+      "module": "accounts",
+      "test": "accounts.tests.RecoveryTests.test_recovery_reenrollment_invalidates_old_credential",
+      "description": "Follow recovery link and enroll new points",
+      "expected": "New credential stored (v2), old points rejected, link single-use",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.169
+    },
+    {
+      "id": "TC-REC-03",
+      "module": "accounts",
+      "test": "accounts.tests.RecoveryTests.test_invalid_recovery_token",
+      "description": "Open a recovery link with a tampered token",
+      "expected": "Invalid-link page (HTTP 400), no enrollment session",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.164
+    },
+    {
+      "id": "TC-REC-04",
+      "module": "accounts",
+      "test": "accounts.tests.RecoveryTests.test_recovery_password_is_hashed",
+      "description": "Inspect stored recovery password",
+      "expected": "Stored as Django PBKDF2 hash, never plaintext",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.156
+    },
+    {
+      "id": "TC-REG-01",
+      "module": "accounts",
+      "test": "accounts.tests.RegistrationTests.test_successful_registration",
+      "description": "Register with valid details",
+      "expected": "Account created, password hashed, redirected to enrollment",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.314
+    },
+    {
+      "id": "TC-REG-02",
+      "module": "accounts",
+      "test": "accounts.tests.RegistrationTests.test_duplicate_email",
+      "description": "Register with an e-mail already in use (different case)",
+      "expected": "Rejected with an e-mail error",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.162
+    },
+    {
+      "id": "TC-REG-03",
+      "module": "accounts",
+      "test": "accounts.tests.RegistrationTests.test_duplicate_username",
+      "description": "Register with an existing username (different case)",
+      "expected": "Rejected with a username error",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.158
+    },
+    {
+      "id": "TC-REG-04",
+      "module": "accounts",
+      "test": "accounts.tests.RegistrationTests.test_invalid_input",
+      "description": "Invalid e-mail, mobile and weak/mismatched password",
+      "expected": "Each field reports a validation error",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.002
+    },
+    {
+      "id": "TC-REG-05",
+      "module": "accounts",
+      "test": "accounts.tests.RegistrationTests.test_missing_required_fields",
+      "description": "Submit an empty registration form",
+      "expected": "Required-field errors, no account created",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.002
+    },
+    {
+      "id": "TC-TOL-01",
+      "module": "authentication",
+      "test": "authentication.tests.ToleranceAlgorithmTests.test_distance_uses_real_proportions",
+      "description": "Distance of a 0.1 horizontal step on an 800\u00d7600 image",
+      "expected": "Equals 80px / 1000px = 0.08",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "id": "TC-TOL-02",
+      "module": "authentication",
+      "test": "authentication.tests.ToleranceAlgorithmTests.test_parse_points_rejects_bad_values",
+      "description": "Parse out-of-range, non-numeric, NaN and missing points",
+      "expected": "PointValidationError for each",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "id": "TC-UI-01",
+      "module": "tests",
+      "test": "tests.test_ui_selenium.UserJourneyUITests.test_registration_enrollment_dashboard",
+      "description": "In Chrome: register, pick an image, click 5 points, confirm them",
+      "expected": "Redirected to the user dashboard showing the enrolled image",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 4.11
+    },
+    {
+      "id": "TC-UI-02",
+      "module": "tests",
+      "test": "tests.test_ui_selenium.UserJourneyUITests.test_graphical_login_success_and_failure",
+      "description": "In Chrome: wrong-order clicks, then correct clicks",
+      "expected": "Generic error shown first; then signed in to the dashboard",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 4.083
+    },
+    {
+      "id": "TC-UI-03",
+      "module": "tests",
+      "test": "tests.test_ui_selenium.UserJourneyUITests.test_lockout_message_in_browser",
+      "description": "In Chrome: five wrong attempts",
+      "expected": "Locked warning displayed and Sign-in disabled",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 11.042
+    },
+    {
+      "id": "TC-UI-04",
+      "module": "tests",
+      "test": "tests.test_ui_selenium.AdminUITests.test_admin_dashboard_charts",
+      "description": "In Chrome: administrator signs in",
+      "expected": "Admin dashboard shows statistics and renders 4 Chart.js charts without JS errors",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 0.609
+    },
+    {
+      "id": "TC-UI-05",
+      "module": "tests",
+      "test": "tests.test_ui_selenium.AdminUITests.test_normal_user_blocked_from_admin_ui",
+      "description": "In Chrome: signed-in ordinary user opens /admin-dashboard/",
+      "expected": "403 Access denied page",
+      "actual": "As expected",
+      "status": "PASS",
+      "seconds": 2.378
+    }
+  ]
+}

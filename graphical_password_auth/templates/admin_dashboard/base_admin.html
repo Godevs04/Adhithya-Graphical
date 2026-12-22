@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load ui_extras %}
+{% block navbar %}
+  <nav class="navbar navbar-dark gp-navbar sticky-top py-2" aria-label="Administrator top bar" data-navbar>
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-link text-white d-lg-none p-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Open admin menu">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2 me-0" href="{% url 'dashboard:admin_home' %}">
+          <span class="brand-mark"><i class="bi bi-fingerprint"></i></span>
+          <span class="brand-text">Graphi<span>Pass</span></span>
+        </a>
+        <span class="brand-tag d-none d-sm-inline">Admin console</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a class="btn btn-outline-light btn-sm d-none d-md-inline-flex" href="{% url 'core:home' %}"><i class="bi bi-box-arrow-up-right"></i>View site</a>
+        {% include "partials/user_menu.html" %}
+      </div>
+    </div>
+  </nav>
+{% endblock navbar %}
+{% block footer %}{% endblock footer %}
+{% block content %}
+  <div class="admin-shell">
+    <aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminSidebar" aria-label="Administrator navigation">
+      <div class="offcanvas-header d-lg-none">
+        <span class="brand-text">Graphi<span>Pass</span></span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Close menu"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="sidebar-label">Overview</div>
+        <nav class="nav flex-column gap-1">
+          <a class="nav-link {% active_nav 'dashboard:admin_home' %}" href="{% url 'dashboard:admin_home' %}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+          <a class="nav-link {% active_nav 'dashboard:admin_analytics' %}" href="{% url 'dashboard:admin_analytics' %}"><i class="bi bi-graph-up-arrow"></i>Analytics</a>
+        </nav>
+        <div class="sidebar-label">Management</div>
+        <nav class="nav flex-column gap-1">
+          <a class="nav-link {% active_nav 'dashboard:admin_users' %}" href="{% url 'dashboard:admin_users' %}"><i class="bi bi-people"></i>User Management</a>
+          <a class="nav-link {% active_nav 'dashboard:admin_images' 'dashboard:admin_image_add' 'dashboard:admin_image_edit' %}" href="{% url 'dashboard:admin_images' %}"><i class="bi bi-images"></i>Image Management</a>
+        </nav>
+        <div class="sidebar-label">Security</div>
+        <nav class="nav flex-column gap-1">
+          <a class="nav-link {% active_nav 'dashboard:admin_activity' %}" href="{% url 'dashboard:admin_activity' %}"><i class="bi bi-activity"></i>Login Activity</a>
+          <a class="nav-link {% active_nav 'dashboard:admin_failed' %}" href="{% url 'dashboard:admin_failed' %}"><i class="bi bi-x-octagon"></i>Failed Attempts</a>
+          <a class="nav-link {% active_nav 'dashboard:admin_locked' %}" href="{% url 'dashboard:admin_locked' %}"><i class="bi bi-lock"></i>Locked Accounts</a>
+          <a class="nav-link {% active_nav 'dashboard:admin_audit' %}" href="{% url 'dashboard:admin_audit' %}"><i class="bi bi-journal-text"></i>Audit Logs</a>
+        </nav>
+        <div class="sidebar-label">System</div>
+        <nav class="nav flex-column gap-1">
+          <a class="nav-link {% active_nav 'dashboard:admin_settings' %}" href="{% url 'dashboard:admin_settings' %}"><i class="bi bi-gear"></i>Settings</a>
+          <a class="nav-link" href="{% url 'admin:index' %}"><i class="bi bi-database-gear"></i>Django Admin</a>
+        </nav>
+        <div class="sidebar-footer mt-4">
+          <div class="d-flex align-items-center gap-2 text-white fw-semibold mb-1"><i class="bi bi-shield-check text-success"></i>Protection active</div>
+          Lockout, throttling and Fernet encryption are enabled.
+        </div>
+      </div>
+    </aside>
+    <section class="admin-content">
+      <div class="admin-head">
+        <div>
+          <div class="small-caps text-secondary">{% block admin_eyebrow %}Administrator{% endblock admin_eyebrow %}</div>
+          <h1 class="admin-title">{% block admin_title %}{% endblock admin_title %}</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">{% block admin_actions %}{% endblock admin_actions %}</div>
+      </div>
+      {% block admin_content %}{% endblock admin_content %}
+    </section>
+  </div>
+{% endblock content %}

@@ -1,0 +1,74 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% load humanize %}
+{% block title %}User Management{% endblock title %}
+{% block admin_eyebrow %}Management{% endblock admin_eyebrow %}
+{% block admin_title %}User Management{% endblock admin_title %}
+{% block admin_content %}
+  <div class="gp-card">
+    <form method="get" class="filter-bar">
+      <div class="input-icon filter-search">
+        <i class="bi bi-search"></i>
+        <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Search name, username or e-mail" aria-label="Search users">
+      </div>
+      <select name="status" class="form-select" aria-label="Status filter">
+        <option value="">All statuses</option>
+        <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+      <select name="role" class="form-select" aria-label="Role filter">
+        <option value="">All roles</option>
+        {% for v, l in roles %}<option value="{{ v }}" {% if role == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select>
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i>Filter</button>
+        <a href="?" class="btn btn-light">Reset</a>
+      </div>
+    </form>
+    <div class="table-responsive">
+      <table class="table table-gp" id="users-table">
+        <thead>
+          <tr><th>User</th><th>Role</th><th>Image</th><th>Attempts</th><th>Lock</th><th>Joined</th><th>Status</th><th class="text-end">Action</th></tr>
+        </thead>
+        <tbody>
+          {% for u in page_obj %}
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <span class="avatar avatar-sm">{{ u.initials }}</span>
+                  <div class="min-w-0">
+                    <div class="fw-semibold">{{ u.display_name }}</div>
+                    <span class="cell-sub">@{{ u.username }} · {{ u.email }}</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-badge {% if u.role == 'ADMIN' %}status-info{% else %}status-muted{% endif %}">{{ u.get_role_display }}</span></td>
+              <td>{% if u.graphical_credential %}{{ u.graphical_credential.authentication_image.title }}{% else %}<span class="text-secondary">Not enrolled</span>{% endif %}</td>
+              <td>{{ u.attempts }}<span class="cell-sub {% if u.failures %}text-danger{% endif %}">{{ u.failures }} failed</span></td>
+              <td>{% if u.lockout.is_currently_locked %}<span class="status-badge status-warning"><i class="bi bi-lock-fill"></i>Locked</span>{% else %}<span class="text-secondary">–</span>{% endif %}</td>
+              <td>{{ u.date_joined|date:"d M Y" }}</td>
+              <td>{% if u.is_active %}<span class="status-badge status-success">Active</span>{% else %}<span class="status-badge status-danger">Inactive</span>{% endif %}</td>
+              <td class="text-end">
+                {% if u.pk != user.pk %}
+                  <form method="post" action="{% url 'dashboard:admin_user_toggle' u.pk %}" class="d-inline"
+                        data-confirm="{% if u.is_active %}Deactivate {{ u.username }}? They will be signed out and unable to sign in.{% else %}Activate {{ u.username }}? They will be able to sign in again.{% endif %}"
+                        data-confirm-title="{% if u.is_active %}Deactivate account{% else %}Activate account{% endif %}"
+                        data-confirm-button="{% if u.is_active %}btn-danger{% else %}btn-success{% endif %}"
+                        data-confirm-label="{% if u.is_active %}Deactivate{% else %}Activate{% endif %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="btn btn-sm {% if u.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+                  </form>
+                {% else %}
+                  <span class="small text-secondary">You</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="8"><div class="empty-state"><i class="bi bi-people"></i>No users match your filters.</div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+{% endblock admin_content %}

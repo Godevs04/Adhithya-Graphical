@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Click your points{% endblock title %}
+{% block content %}
+<div class="container-xl py-4 py-lg-5">
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+        <div>
+          <div class="small-caps text-primary">Step 2 of 2</div>
+          <h1 class="h3 fw-bold mb-0">Click your {{ GP_CLICK_POINTS }} points in order</h1>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="progress-dots" id="gp-progress" aria-hidden="true"></div>
+          <span class="progress-count" id="gp-counter" aria-live="polite">0 / {{ GP_CLICK_POINTS }}</span>
+        </div>
+      </div>
+      <div class="gp-canvas-shell">
+        <div class="gp-canvas-wrap">
+          <canvas id="gp-canvas" class="gp-canvas" tabindex="0" role="application"
+                  aria-label="Authentication image: {{ image.alt_text }}. Click your secret points, or use the arrow keys and Enter."></canvas>
+        </div>
+        <div class="gp-loading"><span><span class="spinner-border spinner-border-sm me-2"></span>Loading image…</span></div>
+      </div>
+      <div id="gp-alert" class="alert mt-3" role="alert" hidden></div>
+      <div class="canvas-toolbar">
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-light" id="btn-undo" disabled><i class="bi bi-arrow-counterclockwise"></i> Undo</button>
+          <button type="button" class="btn btn-light" id="btn-reset" disabled><i class="bi bi-x-circle"></i> Clear</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-submit" disabled><i class="bi bi-box-arrow-in-right"></i> Sign in</button>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="gp-card gp-card-body mb-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><i class="bi bi-person"></i></span>
+          <div class="min-w-0">
+            <div class="small text-secondary">Signing in as</div>
+            <div class="fw-semibold text-truncate">{{ identifier }}</div>
+          </div>
+        </div>
+        <a href="{% url 'authentication:login' %}" class="link-arrow mt-3"><i class="bi bi-arrow-left"></i>Not you? Change account</a>
+      </div>
+      <div class="gp-card gp-card-body">
+        <h2 class="h6 fw-bold"><i class="bi bi-lightbulb text-warning me-1"></i>Tips</h2>
+        <ul class="tip-list small mb-3">
+          <li>Click the same points you chose during enrollment, in the same order.</li>
+          <li>Your points are not shown – this protects you from people watching your screen.</li>
+          <li>Small differences are fine; clicks within the tolerance circle are accepted.</li>
+          <li>After {{ policy_max|default:"5" }} consecutive failures your account is locked for a few minutes.</li>
+        </ul>
+        <div class="kbd-hint small text-secondary"><i class="bi bi-keyboard me-1"></i>Keyboard: focus the image, use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> (<kbd>Shift</kbd> = faster), <kbd>Enter</kbd> to select, <kbd>Backspace</kbd> to undo.</div>
+      </div>
+      <p class="small text-center mt-3"><a href="{% url 'accounts:recovery' %}">Forgot your points? Recover your account</a></p>
+    </div>
+  </div>
+  <form hidden>{% csrf_token %}</form>
+</div>
+{{ login_config|json_script:"login-config" }}
+{% endblock content %}
+{% block extra_js %}<script src="{% static 'js/login.js' %}"></script>{% endblock extra_js %}

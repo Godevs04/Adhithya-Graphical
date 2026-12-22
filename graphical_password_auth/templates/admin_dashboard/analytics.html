@@ -1,0 +1,12 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+{% block title %}Analytics{% endblock title %}
+{% block admin_eyebrow %}Security evaluation{% endblock admin_eyebrow %}
+{% block admin_title %}Evaluation &amp; Analytics{% endblock admin_title %}
+{% block admin_content %}
+  {% include "security/_evaluation_body.html" %}
+{% endblock admin_content %}
+{% block extra_js %}
+  <script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
+  <script src="{% static 'js/charts.js' %}"></script>
+{% endblock extra_js %}

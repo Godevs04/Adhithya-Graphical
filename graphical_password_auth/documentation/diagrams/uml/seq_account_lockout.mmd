@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor U as User / attacker
+    participant V as /graphical-verify/
+    participant S as attempt_graphical_login()
+    participant L as Lockout service
+    participant DB as AccountLockout row
+    actor A as Administrator
+    loop attempts 1 to 4
+        U->>V: wrong click sequence
+        V->>S: verify
+        S->>L: register_failed_attempt()
+        L->>DB: failed_attempt_count += 1
+        V-->>U: 401 generic failure
+    end
+    U->>V: 5th wrong sequence
+    V->>S: verify
+    S->>L: register_failed_attempt()
+    L->>DB: count = 5 → is_locked = true,<br/>locked_at = now, lockout_until = now + 5 min, total_lockouts += 1
+    L->>DB: SecurityAuditLog ACCOUNT_LOCKED + LoginAttempt ACCOUNT_LOCKED
+    V-->>U: 423 "temporarily locked"
+    U->>V: correct sequence during lock
+    V->>S: verify
+    S->>L: get_lockout_for_update() → still locked
+    V-->>U: 423 (attempt recorded as blocked)
+    alt administrator unlocks early
+        A->>V: POST /admin-dashboard/locked-accounts/{id}/unlock/
+        V->>L: admin_unlock_account()
+        L->>DB: reset counter, is_locked = false + audit ACCOUNT_UNLOCKED
+    else lock expires
+        Note over L,DB: next attempt after lockout_until:<br/>_expire_if_needed() clears the lock automatically
+    end
+    U->>V: correct sequence
+    V-->>U: 200 signed in, counter reset
