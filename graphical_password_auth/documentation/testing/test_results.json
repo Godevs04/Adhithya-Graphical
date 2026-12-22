@@ -1,6 +1,6 @@
 {
   "summary": {
-    "run_at": "2026-12-22 14:36:54",
+    "run_at": "2026-12-22 15:03:23",
     "python": "3.13.12",
     "django": "5.2.20",
     "platform": "Darwin 25.3.0",
@@ -8,7 +8,7 @@
     "passed": 67,
     "failed": 0,
     "skipped": 0,
-    "duration_seconds": 32.84
+    "duration_seconds": 32.91
   },
   "results": [
     {
@@ -19,7 +19,7 @@
       "expected": "Admin overview and evaluation reflect exactly these numbers",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.321
+      "seconds": 0.331
     },
     {
       "id": "TC-AUTH-01",
@@ -29,7 +29,7 @@
       "expected": "HTTP 200, session created, success logged",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.162
+      "seconds": 0.16
     },
     {
       "id": "TC-AUTH-02",
@@ -49,7 +49,7 @@
       "expected": "HTTP 401, generic message, failure logged without coordinates",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.163
+      "seconds": 0.159
     },
     {
       "id": "TC-AUTH-04",
@@ -59,7 +59,7 @@
       "expected": "HTTP 401, IMAGE_MISMATCH recorded",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.172
+      "seconds": 0.169
     },
     {
       "id": "TC-AUTH-05",
@@ -69,7 +69,7 @@
       "expected": "HTTP 401 (order matters)",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.16
+      "seconds": 0.157
     },
     {
       "id": "TC-AUTH-06",
@@ -79,7 +79,7 @@
       "expected": "Login succeeds",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.161
+      "seconds": 0.159
     },
     {
       "id": "TC-AUTH-07",
@@ -89,7 +89,7 @@
       "expected": "Login fails",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.161
+      "seconds": 0.159
     },
     {
       "id": "TC-AUTH-08",
@@ -99,7 +99,7 @@
       "expected": "Rejected (INVALID_REQUEST), counts as a failed attempt",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.162
+      "seconds": 0.178
     },
     {
       "id": "TC-AUTH-09",
@@ -109,7 +109,7 @@
       "expected": "Rejected, no session created",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.163
+      "seconds": 0.156
     },
     {
       "id": "TC-AUTH-10",
@@ -119,7 +119,7 @@
       "expected": "HTTP 400 'session expired'",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.161
+      "seconds": 0.157
     },
     {
       "id": "TC-AUTH-11",
@@ -129,7 +129,7 @@
       "expected": "Same image page shown (decoy), generic failure message",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.16
+      "seconds": 0.157
     },
     {
       "id": "TC-AUTH-12",
@@ -139,7 +139,7 @@
       "expected": "No stored coordinates or encrypted data present",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.161
+      "seconds": 0.16
     },
     {
       "id": "TC-AUTH-13",
@@ -149,7 +149,7 @@
       "expected": "Login refused",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.16
+      "seconds": 0.159
     },
     {
       "id": "TC-AUTH-14",
@@ -159,7 +159,7 @@
       "expected": "GET refused (405); POST ends the session",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.16
+      "seconds": 0.167
     },
     {
       "id": "TC-AUTH-15",
@@ -179,7 +179,7 @@
       "expected": "HTTP 403 Forbidden for all",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.346
+      "seconds": 0.329
     },
     {
       "id": "TC-AUTHZ-02",
@@ -189,7 +189,7 @@
       "expected": "Redirected to the relevant login page",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.315
+      "seconds": 0.32
     },
     {
       "id": "TC-AUTHZ-03",
@@ -199,7 +199,7 @@
       "expected": "Only Bob's records are shown",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.466
+      "seconds": 0.472
     },
     {
       "id": "TC-AUTHZ-04",
@@ -209,17 +209,17 @@
       "expected": "User gets 403; admin upload saved",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.32
+      "seconds": 0.322
     },
     {
       "id": "TC-AUTHZ-05",
       "module": "security",
       "test": "security.tests.AuthorizationTests.test_admin_can_deactivate_user",
       "description": "Admin deactivates a user, and tries to deactivate himself",
-      "expected": "User inactive + audit log; self-change refused",
+      "expected": "User inactive + audit log; self- change refused",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.32
+      "seconds": 0.315
     },
     {
       "id": "TC-AUTHZ-06",
@@ -229,7 +229,7 @@
       "expected": "Only the admin is signed in",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.803
+      "seconds": 0.795
     },
     {
       "id": "TC-ENR-01",
@@ -239,7 +239,7 @@
       "expected": "Credential saved encrypted, user signed in",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.16
+      "seconds": 0.158
     },
     {
       "id": "TC-ENR-02",
@@ -249,7 +249,7 @@
       "expected": "Rejected (HTTP 400), nothing stored",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.161
+      "seconds": 0.159
     },
     {
       "id": "TC-ENR-03",
@@ -259,7 +259,7 @@
       "expected": "Rejected with 'image not available'",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.161
+      "seconds": 0.163
     },
     {
       "id": "TC-ENR-04",
@@ -289,7 +289,7 @@
       "expected": "Old credential replaced, version incremented",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.339
+      "seconds": 0.326
     },
     {
       "id": "TC-ENR-07",
@@ -309,7 +309,7 @@
       "expected": "Both enrollments rejected",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.158
+      "seconds": 0.157
     },
     {
       "id": "TC-ENR-09",
@@ -319,7 +319,7 @@
       "expected": "Refused; no enrollment session; audit logged",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.324
+      "seconds": 0.326
     },
     {
       "id": "TC-ENR-10",
@@ -329,7 +329,7 @@
       "expected": "HTTP 403",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.158
+      "seconds": 0.154
     },
     {
       "id": "TC-IMG-01",
@@ -359,7 +359,7 @@
       "expected": "Both rejected",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.031
+      "seconds": 0.03
     },
     {
       "id": "TC-IMG-04",
@@ -379,7 +379,7 @@
       "expected": "Only the active image is listed",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.159
+      "seconds": 0.16
     },
     {
       "id": "TC-LOCK-01",
@@ -389,7 +389,7 @@
       "expected": "Consecutive failure counter = 3, account not locked",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.16
+      "seconds": 0.163
     },
     {
       "id": "TC-LOCK-02",
@@ -399,7 +399,7 @@
       "expected": "5th response HTTP 423 locked; lock lasts 5 minutes; audit + event logged",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.166
+      "seconds": 0.164
     },
     {
       "id": "TC-LOCK-03",
@@ -409,7 +409,7 @@
       "expected": "Rejected (HTTP 423), no session",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.165
+      "seconds": 0.177
     },
     {
       "id": "TC-LOCK-04",
@@ -419,7 +419,7 @@
       "expected": "Login succeeds and lock is cleared",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.172
+      "seconds": 0.166
     },
     {
       "id": "TC-LOCK-05",
@@ -429,7 +429,7 @@
       "expected": "Counter reset by success; account never locked",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.176
+      "seconds": 0.168
     },
     {
       "id": "TC-LOCK-06",
@@ -439,7 +439,7 @@
       "expected": "Lock removed, counter reset, audit entry written, user can log in",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.327
+      "seconds": 0.34
     },
     {
       "id": "TC-LOCK-07",
@@ -449,7 +449,7 @@
       "expected": "Still locked",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.182
+      "seconds": 0.177
     },
     {
       "id": "TC-LOCK-08",
@@ -459,7 +459,7 @@
       "expected": "HTTP 429 'too many attempts'",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.162
+      "seconds": 0.169
     },
     {
       "id": "TC-LOCK-09",
@@ -469,7 +469,7 @@
       "expected": "All recorded; exactly one lock; 3 blocked as locked",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.325
+      "seconds": 0.255
     },
     {
       "id": "TC-PRO-01",
@@ -479,7 +479,7 @@
       "expected": "Saved; e-mail marked unverified; audit logged",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.166
+      "seconds": 0.168
     },
     {
       "id": "TC-PRO-02",
@@ -489,7 +489,7 @@
       "expected": "E-mail marked verified; link cannot be reused",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.195
+      "seconds": 0.192
     },
     {
       "id": "TC-QUIZ-01",
@@ -509,7 +509,7 @@
       "expected": "Score 100% computed by server, QuizResult saved",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.163
+      "seconds": 0.158
     },
     {
       "id": "TC-QUIZ-03",
@@ -549,7 +549,7 @@
       "expected": "Invalid-link page (HTTP 400), no enrollment session",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.164
+      "seconds": 0.167
     },
     {
       "id": "TC-REC-04",
@@ -559,7 +559,7 @@
       "expected": "Stored as Django PBKDF2 hash, never plaintext",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.156
+      "seconds": 0.157
     },
     {
       "id": "TC-REG-01",
@@ -569,7 +569,7 @@
       "expected": "Account created, password hashed, redirected to enrollment",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.314
+      "seconds": 0.312
     },
     {
       "id": "TC-REG-02",
@@ -579,7 +579,7 @@
       "expected": "Rejected with an e-mail error",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.162
+      "seconds": 0.157
     },
     {
       "id": "TC-REG-03",
@@ -589,7 +589,7 @@
       "expected": "Rejected with a username error",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.158
+      "seconds": 0.159
     },
     {
       "id": "TC-REG-04",
@@ -639,7 +639,7 @@
       "expected": "Redirected to the user dashboard showing the enrolled image",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 4.11
+      "seconds": 4.387
     },
     {
       "id": "TC-UI-02",
@@ -649,7 +649,7 @@
       "expected": "Generic error shown first; then signed in to the dashboard",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 4.083
+      "seconds": 4.008
     },
     {
       "id": "TC-UI-03",
@@ -659,7 +659,7 @@
       "expected": "Locked warning displayed and Sign-in disabled",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 11.042
+      "seconds": 10.305
     },
     {
       "id": "TC-UI-04",
@@ -669,7 +669,7 @@
       "expected": "Admin dashboard shows statistics and renders 4 Chart.js charts without JS errors",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 0.609
+      "seconds": 0.816
     },
     {
       "id": "TC-UI-05",
@@ -679,7 +679,7 @@
       "expected": "403 Access denied page",
       "actual": "As expected",
       "status": "PASS",
-      "seconds": 2.378
+      "seconds": 2.871
     }
   ]
 }

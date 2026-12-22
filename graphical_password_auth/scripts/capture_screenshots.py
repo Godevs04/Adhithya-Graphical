@@ -51,23 +51,56 @@ class Shooter:
         self.out = Path(out_dir)
         self.out.mkdir(parents=True, exist_ok=True)
         self.width, self.height = width, height
+        self.mobile = False
 
     def go(self, path):
         self.driver.get(BASE_URL + path)
         time.sleep(0.4)
 
-    def shot(self, name, full_page=True):
-        time.sleep(0.6)
-        if full_page:
-            self.driver.execute_script("window.scrollTo(0, 0)")
-            total = self.driver.execute_script(
-                "return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"
+    def _set_viewport_height(self, height):
+        """Resize so the *visible page area* is `height` px (the window frame is added on top)."""
+        if self.mobile:
+            # Real phone-sized viewport (Chrome windows cannot be narrower than 500 px).
+            self.driver.execute_cdp_cmd(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": self.width, "height": int(height), "deviceScaleFactor": 2, "mobile": True},
             )
-            self.driver.set_window_size(self.width, min(max(total, self.height), 4000))
-            time.sleep(0.4)
-            self.driver.execute_script("window.scrollTo(0, 0)")
+            return
+        frame = self.driver.execute_script("return window.outerHeight - window.innerHeight")
+        self.driver.set_window_size(self.width, int(height) + max(frame, 0))
+
+    def use_mobile(self, width=390, height=844):
+        self.mobile = True
+        self.width, self.height = width, height
+        self._set_viewport_height(height)
+
+    def _page_height(self):
+        return self.driver.execute_script("return document.documentElement.scrollHeight")
+
+    def shot(self, name, full_page=True):
+        """Save a screenshot that always starts at the top of the page.
+
+        full_page=True  – the whole page including the footer.
+        full_page=False – from the top down to the canvas toolbar (canvas pages) or one screen.
+        """
+        time.sleep(0.6)
+        self.driver.execute_script("window.scrollTo(0, 0)")
+        if full_page:
+            target = self._page_height()
+        else:
+            toolbar_bottom = self.driver.execute_script(
+                "const t = document.querySelector('.canvas-toolbar');"
+                "return t ? t.getBoundingClientRect().bottom + window.scrollY + 28 : null;"
+            )
+            target = toolbar_bottom or self.height
+        self._set_viewport_height(min(max(target, 500), 4200))
+        time.sleep(1.3)  # let scroll-reveal, counters and chart animations finish
+        if full_page and self._page_height() != target:
+            self._set_viewport_height(min(self._page_height(), 4200))
+            time.sleep(0.5)
+        self.driver.execute_script("window.scrollTo(0, 0)")
         self.driver.save_screenshot(str(self.out / f"{name}.png"))
-        self.driver.set_window_size(self.width, self.height)
+        self._set_viewport_height(self.height)
         print("  saved", name)
 
     def fill(self, field_id, value):
@@ -219,8 +252,7 @@ def main():
 
         print("Mobile layout")
         s.logout()
-        s.width, s.height = 390, 844
-        d.set_window_size(390, 844)
+        s.use_mobile()
         s.go("/")
         s.shot("32_mobile_landing", full_page=False)
         s.go("/login/")

@@ -36,14 +36,16 @@
     <div class="table-responsive">
       <table class="table table-gp" id="activity-table">
         <thead>
-          <tr><th>Timestamp</th><th>Attempted username</th><th>Linked user</th><th>Event</th><th>Result</th><th>Safe failure reason</th><th>Lockout</th><th class="text-end">Time</th></tr>
+          <tr><th>Timestamp</th><th>Account</th><th>Event</th><th>Result</th><th>Safe failure reason</th><th>Lockout</th><th class="text-end">Duration</th></tr>
         </thead>
         <tbody>
           {% for a in page_obj %}
             <tr>
               <td>{{ a.timestamp|date:"d M Y" }}<span class="cell-sub">{{ a.timestamp|date:"H:i:s" }}</span></td>
-              <td class="fw-semibold">{{ a.attempted_username|default:"—" }}</td>
-              <td>{% if a.user %}{{ a.user.username }}{% else %}<span class="text-secondary">unknown</span>{% endif %}</td>
+              <td>
+                <span class="fw-semibold">{{ a.attempted_username|default:"—" }}</span>
+                <span class="cell-sub">{% if a.user %}Linked to {{ a.user.username }}{% else %}No matching account{% endif %}</span>
+              </td>
               <td>{{ a.get_event_type_display }}</td>
               <td>{% if a.success %}<span class="status-badge status-success">Success</span>{% else %}<span class="status-badge status-danger">Failed</span>{% endif %}</td>
               <td>{{ a.get_safe_failure_reason_display|default:"—" }}</td>
@@ -51,7 +53,7 @@
               <td class="text-end text-secondary">{% if a.completion_time_ms %}{{ a.completion_time_ms|floatformat:0 }} ms{% else %}–{% endif %}</td>
             </tr>
           {% empty %}
-            <tr><td colspan="8"><div class="empty-state"><i class="bi bi-inbox"></i>No records match your filters.</div></td></tr>
+            <tr><td colspan="7"><div class="empty-state"><i class="bi bi-inbox"></i>No records match your filters.</div></td></tr>
           {% endfor %}
         </tbody>
       </table>

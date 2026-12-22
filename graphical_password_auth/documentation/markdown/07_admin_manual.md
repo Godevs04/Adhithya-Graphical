@@ -50,7 +50,7 @@ Important behaviour:
 - Administrator sign-in attempts are logged (event type "Administrator login") and use **the same lockout policy** as graphical sign-in: after 5 consecutive failures the account is locked for 5 minutes.
 - Too many attempts from one computer within a minute produce "Too many attempts. Please wait a minute."
 
-After signing in you arrive at the administrator dashboard. The left sidebar contains: **Dashboard**, **Analytics**, **User Management**, **Image Management**, **Login Activity**, **Failed Attempts**, **Locked Accounts**, **Audit Logs**, **Settings** and **Django Admin**.
+After signing in you arrive at the administrator dashboard. The left sidebar contains: **Dashboard**, **Analytics**, **User Management**, **Image Management**, **Login Activity**, **Failed Attempts**, **Locked Accounts**, **Audit Logs**, **Settings** and **Django Admin**. The top bar shows the **Admin console** label, a **View site** button that opens the public site, and the account menu (your initials) with links to your own dashboard, profile and **Logout**. On a phone or narrow window the sidebar is hidden; tap the menu button (three lines) at the top left to open it. Confirmation messages appear briefly as notifications in the bottom-right corner.
 
 ## 4. Dashboard
 
@@ -152,7 +152,7 @@ What happens depends on whether the image is in use:
 
 ## 7. Login activity
 
-Open **Login Activity** (`/admin-dashboard/login-activity/`). Each row shows: timestamp, attempted username, linked user (or "unknown"), event (Graphical login, Administrator login, Account locked), result (Success / Failed), safe failure reason, lockout flag and time to complete in milliseconds.
+Open **Login Activity** (`/admin-dashboard/login-activity/`). Each row shows: timestamp (date with the time underneath), account (the attempted username, with "Linked to <user>" or "No matching account" underneath), event (Graphical login, Administrator login, Account locked), result (Success / Failed), safe failure reason, lockout flag and duration (time to complete in milliseconds).
 
 Filters:
 
